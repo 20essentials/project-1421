@@ -398,3 +398,28 @@ around a transient serving delay.
 report stale tags for a short window. If it persists past the cache window,
 re-GET the SEO item and check the published vs draft tag sets before touching
 code.
+
+## 10. Lighthouse root-file audits can fail transiently against the local Wix-proxied SEO files
+
+**Status:** open / verification noise. Re-audit before changing dashboard-owned
+files; no app change needed for the robots.txt / llms.txt failures themselves.
+
+**Symptom.** A local Lighthouse snapshot reported `robots-txt` and `llms-txt`
+as failed with `Fetch of robots.txt failed` / `Fetch of llms.txt failed`, taking
+SEO to 83 and Agentic Browsing to 33. `ard-schema` also failed because
+`/.well-known/ard.json` did not exist.
+
+**Evidence.** With the same dev server warm, `curl http://localhost:4321/robots.txt`
+and `/llms.txt` both returned 200 `text/plain` (the Wix-owned content proxied by
+the dev server), and a fresh Lighthouse snapshot scored both audits 1 with SEO
+100 and Agentic Browsing 100. The live edge also served both files with 200.
+
+**Fix.** `public/.well-known/ard.json` now publishes a schema-valid empty ARD
+manifest (`{"entries": []}`); Lighthouse serves it as `application/json` and
+marks `ard-schema` passed instead of not-applicable. The site has no agentic
+resource to list, so an empty manifest is the honest value.
+
+**Residual risk / what to watch:** `/robots.txt` and `/llms.txt` remain
+dashboard/API-owned (see §5); do not add local files to override them. Verify
+`/.well-known/ard.json` against the live site only after a release — before this
+change it was 404, and Wix may still reserve `.well-known` paths at the edge.
