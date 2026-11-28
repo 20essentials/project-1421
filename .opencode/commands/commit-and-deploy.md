@@ -1,8 +1,10 @@
 ---
-description: Commitea los cambios pendientes, pasa tests, publica en Wix y pushea origin/main
+description: Commitea y pushea a origin/main — GitHub Actions testea y despliega
 ---
 
-Commitea todo el trabajo pendiente, verifica, despliega en Wix y sube los commits locales. El despliegue NO ocurre con el push: se hace con `wix release` (requiere sesión de `npx wix login` en esta máquina).
+Commitea todo el trabajo pendiente y haz `git push origin main`. No ejecutes tests
+ni release en local: el workflow `CI` los hace en su propio entorno y publica en
+Wix si todo pasa.
 
 ## Fase 1 — Commits
 
@@ -32,13 +34,9 @@ Solo cuando el commit no se explica en una línea: línea en blanco tras el subj
 - Antes de commitear revisa el diff efectivo que vas a stageear (`git diff --cached`): no commitees archivos ajenos al grupo ni touches accidentales (`package-lock.json` por `patch-package` solo entra si el grupo toca deps).
 - NO commitear nunca: `.wix/`, `.tmp/`, `node_modules/`, nada en `.gitignore`.
 
-## Fase 2 — Verificación, release y push
+## Fase 2 — Push a origin/main
 
-6. Ejecuta los tests en orden; si cualquiera falla, DETENTE, muestra el error y no despliegues ni pushees:
-   - `npm run check` (astro check)
-   - `npm test` (vitest)
-7. Solo si ambos pasan, despliega a Wix: `npm run build` y luego `npm run release` (= `wix release`). `wix release` publica el `dist/` existente, no reconstruye: sin el build previo se publica una versión obsoleta. Si falla la autenticación, pide al usuario ejecutar `npx wix login` y reintenta una vez.
-8. Después de un release exitoso, `git fetch origin` y, si `main` está adelantada respecto a `origin/main`, haz `git push origin main`.
-9. Si el push es rechazado (remoto adelantado), NO hagas force-push: avisa y pregunta cómo proceder (pull/rebase).
+6. `git fetch origin` y, si `main` está adelantada respecto a `origin/main`, haz `git push origin main`. No ejecutes `npm run check`, `npm test`, `npm run build` ni `wix release`: CI ya lo hace.
+7. Si el push es rechazado (remoto adelantado), NO hagas force-push: avisa y pregunta cómo proceder (pull/rebase).
 
-Al terminar, muestra: hashes de los commits creados (uno por línea), resultado de los tests, resultado del release (URL si el output la incluye), hash del último commit pusheado y estado de la rama.
+Al terminar, muestra: hashes de los commits creados (uno por línea), hash del último commit pusheado y estado de la rama.

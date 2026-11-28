@@ -80,12 +80,12 @@ content and commerce.
 
 ### opencode MCP setup
 
-`.opencode/opencode.json` keeps no token and no account ID: `wix-mcp` signs in with OAuth and
-sends `wix-account-id: {file:wix-account-id}`, read from the gitignored `.opencode/wix-account-id`
-next to the config. OpenCode does not load `.env.local`; to use this repo, copy
-`.opencode/wix-account-id.example` to `.opencode/wix-account-id`, put your own account ID in it,
-then sign in once via `/mcps` → `wix-mcp`. A missing file becomes an empty header and the Wix MCP
-will not connect. `chrome-devtools` needs no configuration.
+Copy `.opencode/opencode.example.json` to `.opencode/opencode.json` (gitignored) and fill in both
+headers: `Authorization` with your own Wix MCP token and `wix-account-id` with your Wix account ID.
+Keep `oauth: false` and the `chrome-devtools` entry as in the example. The OAuth variant with
+`wix-account-id: {file:wix-account-id}` leaves the session with too few permissions for this site:
+do not use it. OpenCode does not load `.env.local`, so the token and account ID belong in
+`opencode.json`; never commit or share the token. `chrome-devtools` needs no further configuration.
 
 **Never work from training data or memory about the Wix APIs.** Not a URL, a path, a header, a
 field name or a body. Every Wix call you write comes from the official Wix skills installed here,
@@ -299,8 +299,10 @@ not diligence: scope the tests as described above.
 
 ## Release — only on explicit order
 
-Never deploy or release on your own initiative, not even to "finish" a change: a code change
-ends verified (`astro check`, scoped tests, screenshots) — NOT released. Deploy/publish ONLY when the
-user explicitly orders it with the commands `.opencode/commands/deploy.md` or
+Never trigger a release on your own initiative, not even to "finish" a change. Push to `origin/main`
+ONLY when the user explicitly orders it with the commands `.opencode/commands/deploy.md` or
 `.opencode/commands/commit-and-deploy.md`, and then follow the flow written in that command file.
+Those commands only push: GitHub Actions runs `npm run check` and `npm test` and, if both pass, the
+`release` job deploys to Wix using the `WIX_API_KEY` repository secret. Do not test or release locally
+as part of those commands.
 
