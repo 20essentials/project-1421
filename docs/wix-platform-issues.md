@@ -365,3 +365,36 @@ ready. Do not change application code for the rejection alone.
 first request fails with the same assertion, restart the dev server after the
 optimizer finishes; if it persists with a warm lockfile, investigate the Wix
 adapter version rather than site code.
+
+## 9. Dashboard SEO tag writes are not reflected on the canonical root HTML immediately
+
+**Status:** open / Wix serving behavior. Work around during verification; no app
+change.
+
+**Symptom.** On 2026-11-29, after writing `twitter:site`, `twitter:creator` and
+`og:image:type` to `STATIC_PAGE/${siteId}_HOME` with `publish: true`
+(`tagCount=11`), `curl https://stefano-lunardi-d960960gm-0f09.wix-site-host.com/`
+still returned HTML with none of the three tags. A fetch with a unique query
+string (e.g. `?ogcheck=...`) returned all three as
+`<meta wix-seo-tag="true" ...>` elements.
+
+**Evidence.**
+
+- Canonical root: `151716` bytes, six `twitter:*`/`og:image:*` metas, no
+  `twitter:site`, `twitter:creator` or `og:image:type`.
+- Cache-busting query: `151413`/`151718` bytes, nine matching metas, all three
+  new tags present with the exact values written.
+- Both responses reported `x-cache: MISS`, `age: 0`, `vary: Accept-Encoding`, so
+  normal cache headers did not explain the split.
+- OpenGraph.to's fetch of the bare canonical URL did see the new tags, so the
+  write was correct; the divergence is in how Wix serves the root path.
+
+**Workaround.** Verify dashboard SEO changes first with a unique query string,
+then confirm the canonical URL through the OpenGraph.to API (5-minute cache).
+Do not re-PATCH unchanged tags or move dashboard-owned tags into Astro to work
+around a transient serving delay.
+
+**Residual risk / what to watch:** a checker fetching the bare canonical URL may
+report stale tags for a short window. If it persists past the cache window,
+re-GET the SEO item and check the published vs draft tag sets before touching
+code.

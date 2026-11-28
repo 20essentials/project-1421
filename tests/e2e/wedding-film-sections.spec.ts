@@ -133,7 +133,10 @@ test("clicking a featured video opens a centered lightbox and Escape closes it",
   const dialog = page.locator(LIGHTBOX);
   await expect(dialog).toHaveAttribute("open", "");
   await expect(dialog).toHaveAttribute("data-flip-ready", "");
-  await expect(dialog.locator("[data-video-lightbox-title]")).toHaveText(CAPTIONS[0]);
+  const lightboxTitle = dialog.locator("[data-video-lightbox-title]");
+  await expect(lightboxTitle).toHaveText(CAPTIONS[0]);
+  expect(await lightboxTitle.evaluate((element) => element.tagName)).toBe("H2");
+  await expect(page.locator("h1")).toHaveCount(1);
 
   const video = dialog.locator("video");
   await expect(video).toHaveAttribute("src", /video\.wixstatic\.com\/video\//);

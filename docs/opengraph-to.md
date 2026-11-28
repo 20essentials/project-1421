@@ -2,7 +2,9 @@
 
 Purpose: keep everything learned about this site's Open Graph/Twitter Card state
 in one place so the OpenGraph.to score can be improved without breaking the
-live Wix metadata. Last verified 2026-11-26, after release `5228228`.
+live Wix metadata. Last verified 2026-11-29: dashboard SEO tags added and
+OpenGraph.to rechecked; the duplicate-H1 source fix is staged locally and still
+needs an explicit release.
 
 Site: `https://stefano-lunardi-d960960gm-0f09.wix-site-host.com`
 (siteId `b24dc2d0-f24b-4d97-b733-550f7c321876`).
@@ -43,7 +45,8 @@ API docs: `https://www.opengraph.to/api`.
 
 ## Current live homepage result
 
-Verified from the API on 2026-11-26:
+Verified from the API on 2026-11-29 (after the dashboard SEO write; the
+duplicate-H1 fix below is local and not yet released):
 
 ```json
 {
@@ -58,12 +61,12 @@ Verified from the API on 2026-11-26:
     "width": 1200,
     "height": 630,
     "alt": "Fotografia di matrimonio con velo",
-    "type": ""
+    "type": "image/jpeg"
   },
   "twitter": {
     "card": "summary_large_image",
-    "site": "",
-    "creator": "",
+    "site": "@stefanolunardiphoto",
+    "creator": "@stefanolunardiphoto",
     "title": "Stefano Lunardi | Fotografo Matrimoni Italia Austria",
     "description": "Matrimoni come opere d'arte, non come catene di montaggio. Destination wedding tra Italia e Austria: ogni scatto è un quadro d'arte.",
     "image": "https://static.wixstatic.com/media/600582_4c52a05bbf904a389af38932582dab78~mv2.jpg/v1/fill/w_1200,h_630,al_c/600582_4c52a05bbf904a389af38932582dab78~mv2.jpg"
@@ -76,25 +79,25 @@ Verified from the API on 2026-11-26:
     "issues": [
       {
         "severity": "info",
-        "category": "twitter",
-        "slug": "missing-twitter-site",
-        "title": "Missing twitter:site",
-        "description": "Adding your X/Twitter @username helps attribute content to your account and improves brand visibility.",
-        "fix": "<meta name=\"twitter:site\" content=\"@yourusername\" />"
+        "category": "general",
+        "slug": "multiple-h1",
+        "title": "Multiple H1 tags found (2)",
+        "description": "Two H1 elements were found on the page. Use one for the main heading and a lower level for dialog titles.",
+        "fix": "Change the video lightbox title from H1 to H2."
       },
       {
         "severity": "warning",
         "category": "general",
         "slug": "slow-response-time",
-        "title": "Slow response time (1.10s)",
-        "description": "The server took 1.10 seconds to respond. Google recommends a server response time under 200ms. Aim for under 1 second to improve SEO and user experience."
+        "title": "Slow response time (1.12s)",
+        "description": "The server took 1.12 seconds to respond. Google recommends a server response time under 200ms. Aim for under 1 second to improve SEO and user experience."
       },
       {
         "severity": "info",
         "category": "general",
         "slug": "html-size-moderate",
-        "title": "HTML size is moderate (128 KB)",
-        "description": "The HTML document is 128 KB. While not critical, keeping HTML under 100 KB improves initial load performance."
+        "title": "HTML size is moderate (148 KB)",
+        "description": "The HTML document is 148 KB. While not critical, keeping HTML under 100 KB improves initial load performance."
       }
     ]
   }
@@ -116,6 +119,8 @@ tags already present on the page (`og:image:width`, `og:image:height`,
 - `og:title`, `twitter:title`, `og:description` and `twitter:description` match.
 - `og:type=website`, `og:site_name=Stefano Lunardi`, `og:locale=it_IT`.
 - `twitter:card=summary_large_image` with the same 1200x630 image.
+- `image.type=image/jpeg` is now reported from the Wix `og:image:type` tag.
+- `twitter.site` and `twitter.creator` are both `@stefanolunardiphoto`.
 - Favicon is the Wix-hosted SVG
   `https://static.wixstatic.com/shapes/600582_b61128900f3b4f5da3e8d3fed66528e7.svg`,
   which the API sees as `favicon`.
@@ -138,14 +143,19 @@ tags already present on the page (`og:image:width`, `og:image:height`,
 - Wix serves dashboard `/favicon.ico` bytes at `/favicon.svg` on the live edge.
   All head/manifest links therefore use Wix-hosted URLs, never local
   `/favicon.svg` or `/favicon.ico`.
-- `twitter:site` is empty in the live snapshot above. The user confirmed the
-  handle as `@stefanolunardiphoto` on 2026-11-27; add it through the Wix
-  dashboard SEO flow that owns the other homepage tags, then re-check the API.
+- On 2026-11-29 the homepage item was written through the Wix dashboard SEO API
+  with `twitter:site=@stefanolunardiphoto`,
+  `twitter:creator=@stefanolunardiphoto` and `og:image:type=image/jpeg`
+  (`tagCount=11`, `publish=true`). The canonical root HTML lagged behind a
+  cache-busting fetch for a while; see `docs/wix-platform-issues.md` §9.
+- The duplicate-H1 issue comes from the empty video lightbox title in
+  `src/features/home/wedding-film-sections.astro`; it is fixed in source as
+  `<h2>` but needs an explicit release before the live checker sees it.
 
-## Performance context behind the two general issues
+## Performance context behind the general issues
 
-OpenGraph.to measured response time `1.10s` and HTML size `128 KB`. Separate
-Chrome DevTools trace facts from the same site:
+OpenGraph.to measured `1.12s` / `148 KB` on 2026-11-29 (earlier: `1.10s` /
+`128 KB`). Separate Chrome DevTools trace facts from the same site:
 
 - Conditions: CPU throttling `1x`, network throttling `none`, CrUX unavailable.
 - `NAVIGATION_0`: LCP `2860 ms`; TTFB `1482 ms`; load delay `24 ms`; load
@@ -173,35 +183,38 @@ Chrome DevTools trace facts from the same site:
 - Network: `62` requests, including two Wix consent bundles from
   `static.parastorage.com`.
 
-## Prioritized plan to raise the score
+## Status of the improvement checklist
 
-1. **Add the confirmed `twitter:site`.** The user confirmed
-   `@stefanolunardiphoto` on 2026-11-27. Add `<meta name="twitter:site"
-   content="@stefanolunardiphoto" />` through the Wix dashboard SEO flow that
-   owns the other homepage tags. Do not use a placeholder.
-2. **Reduce response time.** The API warning triggers above `1s`; aim under
-   `1s`, ideally well below. Investigate Wix SSR/document latency before touching
-   metadata. The Chrome trace points at document latency as the largest
-   measurable opportunity (`1376 ms` estimated savings).
-3. **Reduce HTML under `100 KB`.** OpenGraph.to measured `128 KB`. Audit what is
-   being server-rendered/inlined; avoid adding more inline JSON, scripts or
-   duplicate tags. Do not strip required structured data blindly.
-4. **Do not regress the image.** Keep the 1200x630 Wix transform, absolute HTTPS
-   URL, width/height metadata and alt text. OpenGraph.to did not flag the image.
-5. **Recheck after release.** The API is cached for 5 minutes and limited to
-   10 requests/hour. Run one check, wait if needed, and do not hammer the API.
+1. **DONE — `twitter:site`, `twitter:creator` and `og:image:type`.** Written
+   through the Wix dashboard SEO API on 2026-11-29 with the confirmed handle
+   `@stefanolunardiphoto`; OpenGraph.to now sees all three. Do not re-add them
+   from Astro.
+2. **OPEN — Reduce response time.** The API warning triggers above `1s`; the
+   latest measurement was `1.12s`. The Chrome trace points at document latency
+   as the largest measurable opportunity (`1376 ms` estimated savings). No safe
+   repo-only fix has been identified: the root path is served by Wix SSR/edge.
+3. **NOT ACTIONABLE WITHOUT A REDESIGN — HTML under `100 KB`.** Audit on
+   2026-11-29: head is ~16.8 KB, body ~135 KB, two distinct JSON-LD blocks
+   (~634 B) are both required, one `<title>`, no duplicate OG/Twitter tags.
+   Reaching 100 KB would mean cutting rendered page content, not metadata.
+4. **DONE in source, pending release — one H1.** The empty video lightbox title
+   is now `<h2>`; the live checker will drop `multiple-h1` only after an explicit
+   release.
+5. **DONE once — recheck.** The API was checked after the dashboard write;
+   respect the 5-minute cache and 10 requests/hour limit before checking again.
 
 ## Verification recipe
 
-After any metadata or performance change:
+After any metadata or performance change (release only when explicitly ordered):
 
 ```bash
 npm run check
 npm test
-npm run build
-npm run release
 curl "https://www.opengraph.to/api/v1/og?url=https://stefano-lunardi-d960960gm-0f09.wix-site-host.com"
 ```
+
+If the change touches source and the user explicitly orders a deploy, run
+`npm run build && npm run release` first, then the API check above.
 
 Before declaring success, confirm all of these from the API response:
 
@@ -214,7 +227,8 @@ Before declaring success, confirm all of these from the API response:
 
 ## Do not do
 
-- Do not invent an X/Twitter handle.
+- Do not invent an X/Twitter handle, paste `@yourusername`, or declare fake
+  image dimensions/card types.
 - Do not copy OpenGraph.to's generated `suggestedTags` verbatim; it drops useful
   tags.
 - Do not change the OG image away from the current 1200x630 Wix transform
