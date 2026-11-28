@@ -37,6 +37,7 @@ interface Props {
   eyebrow?: string;
   title?: string;
   line?: string;
+  priority?: boolean;
 }
 
 const {
@@ -45,6 +46,7 @@ const {
   eyebrow = "Fine Art",
   title = "Foto Artistiche",
   line = "Opere che portano l'invisibile nel visibile: luce, composizione, atmosfera.",
+  priority = false,
 } = Astro.props;
 
 const INTERVAL = 5000;
@@ -61,6 +63,7 @@ const slides = SLIDES.map((s) => ({
   data-gallery
   data-interval={INTERVAL}
   data-slides={JSON.stringify(slides)}
+  data-priority={priority ? "true" : undefined}
   aria-label="Galleria automatica di fotografie artistiche"
 >
   <img
@@ -69,7 +72,8 @@ const slides = SLIDES.map((s) => ({
     src={slides[0].src}
     srcset={slides[0].srcSet}
     sizes="100vw"
-    fetchpriority="high"
+    loading={priority ? undefined : "lazy"}
+    fetchpriority={priority ? "high" : undefined}
     decoding="async"
     alt={slides[0].alt}
   />
@@ -80,7 +84,8 @@ const slides = SLIDES.map((s) => ({
     srcset={slides[1].srcSet}
     sizes="100vw"
     aria-hidden="true"
-    fetchpriority="low"
+    loading={priority ? undefined : "lazy"}
+    fetchpriority={priority ? "low" : undefined}
     decoding="async"
     alt={slides[1].alt}
   />
@@ -104,6 +109,7 @@ const slides = SLIDES.map((s) => ({
     const layers = Array.from(gallery.querySelectorAll<HTMLImageElement>("[data-layer]"));
     const total = slides.length;
     const interval = Number(gallery.dataset.interval) || 5000;
+    const priority = gallery.dataset.priority === "true";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let index = 0;
     let active = 0;
@@ -138,9 +144,11 @@ const slides = SLIDES.map((s) => ({
       incoming.style.transition = "";
       incoming.classList.add("is-active");
       incoming.setAttribute("aria-hidden", "false");
-      incoming.setAttribute("fetchpriority", "high");
       outgoing.setAttribute("aria-hidden", "true");
-      outgoing.setAttribute("fetchpriority", "low");
+      if (priority) {
+        incoming.setAttribute("fetchpriority", "high");
+        outgoing.setAttribute("fetchpriority", "low");
+      }
       active = 1 - active;
 
       if (cleanup !== undefined) window.clearTimeout(cleanup);
