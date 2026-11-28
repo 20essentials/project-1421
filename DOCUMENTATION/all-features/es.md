@@ -71,8 +71,8 @@ stefanolunardi-photographer
 │   │   └── Tipos → src/features/blog/types.ts
 │   ├── Portfolio
 │   │   ├── Lectura Wix Portfolio → src/features/portfolio/portfolio.ts, portfolio-core.ts
-│   │   ├── Colecciones → src/features/portfolio/collections-store.ts, collections-view.tsx
-│   │   ├── Proyectos por colección → src/features/portfolio/collection-projects-store.ts, collection-page.tsx
+│   │   ├── Colecciones → src/features/portfolio/collections-store.ts, gallery.tsx
+│   │   ├── Proyectos por colección → src/features/portfolio/collection-page.tsx
 │   │   ├── Detalle de proyecto → src/features/portfolio/project-detail-store.ts, project-page.tsx
 │   │   ├── Galería → src/features/portfolio/gallery.tsx, gallery-media.tsx
 │   │   └── Tipos → src/features/portfolio/types.ts
