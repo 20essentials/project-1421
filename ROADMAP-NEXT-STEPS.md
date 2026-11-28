@@ -1,10 +1,3 @@
-# Próximos pasos — Stefano Lunardi (Wix Headless)
-
-Orden sugerido de ejecución. El registro de lo ya hecho (con sus keys) vive en
-`ROADMAP-DONE.md`.
-
-## 5. Contenido que depende del cliente
-- [ ] Confirmar los textos de las respuestas "Domande profonde" (sobre todo los números de la respuesta 6) y las 3 fotos marcadas en la revisión del portfolio.
 
 
 ### FUTURO (YO TE DIRE CUANDO)
