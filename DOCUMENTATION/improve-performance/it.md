@@ -127,7 +127,7 @@ Ripeti la misurazione almeno tre volte. L'edge di Wix varia; una singola corsa n
 
 ## 6. Regole di pubblicazione
 
-- Una modifica al codice finisce verificata, **non pubblicata**.
-- Pubblica solo con un ordine esplicito, seguendo `.opencode/commands/deploy.md` o `.opencode/commands/commit-and-deploy.md`.
+- Un push avvia la CI: le verifiche girano su ogni push e pull request; il job `release` distribuisce solo se passano.
+- Pubblica solo con un ordine esplicito, seguendo `.opencode/commands/deploy.md` o `.opencode/commands/commit-and-deploy.md` (fanno solo push su `origin/main`). Configura prima `WIX_API_KEY` nei segreti del repository, come indicato in [come iniziare](../how-to-start/it.md).
 - Non eseguire `git push --force` se il remoto è avanti; chiedi come procedere.
 - Se dopo aver disabilitato gli script Wix il punteggio resta sotto 90, documenta il blocco in `docs/wix-platform-issues.md` e accetta il numero reale invece di alterare la misurazione.

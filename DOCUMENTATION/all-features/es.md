@@ -147,7 +147,8 @@ stefanolunardi-photographer
 │
 ├── CI/CD y entorno
 │   ├── CI push/PR → .github/workflows/ci.yml (npm ci, check, test)
-│   ├── Release → .github/workflows/release.yml (workflow_dispatch / tag v*, Wix CLI)
+│   ├── Release en push → job `release` de ci.yml, con `needs: verify`, Wix CLI
+│   ├── Secreto de GitHub → `WIX_API_KEY` (Repository secrets en los ajustes del repo)
 │   ├── Variables de entorno → .env.example, src/shared/config.ts
 │   ├── Esquema de env tipado → astro.config.mjs (PUBLIC_SITE_URL)
 │   ├── Plantilla PR y contribución → .github/pull_request_template.md, CONTRIBUTING.md
@@ -156,8 +157,7 @@ stefanolunardi-photographer
 ├── Documentación y skills
 │   ├── Instrucciones del repo → AGENTS.md, CLAUDE.md
 │   ├── Sistema de diseño → DESIGN.md
-│   ├── Histórico → ROADMAP-DONE.md
-│   ├── Próximos pasos → ROADMAP-NEXT-STEPS.md
+│   ├── Resumen e hitos → README.md
 │   ├── Documentación → DOCUMENTATION/
 │   │   ├── Cómo empezar → DOCUMENTATION/how-to-start/es.md
 │   │   ├── Qué puede hacer el cliente → DOCUMENTATION/client-can-do/es.md
@@ -172,10 +172,11 @@ stefanolunardi-photographer
     └── PDFs → stefano-lunardi-assets/pdfs/
 
 PENDIENTE (no implementado todavía)
-├── Multi-idioma DE / EN → ROADMAP-NEXT-STEPS.md
-├── Dominio propio + alta en Search Console → ROADMAP-NEXT-STEPS.md
-├── Conexión de GA4 / GTM / Meta en el dashboard de Wix → ROADMAP-NEXT-STEPS.md
-└── Revisión de titles/descriptions por página con el cliente → ROADMAP-NEXT-STEPS.md
+├── Dominio propio + alta en Search Console
+├── Conexión de GA4 / GTM / Meta en el dashboard de Wix
+└── Revisión de titles/descriptions por página con el cliente
 ```
 
-> Nota: `DOCUMENTATION/all-features/es.md`, `DESIGN.md` y los roadmaps se actualizan cuando el mapa cambia.
+> Antes de hacer push, añade `WIX_API_KEY` en [repository settings](https://github.com/20essentials/project-1421/settings) → [Secrets and variables → Actions](https://github.com/20essentials/project-1421/settings/secrets/actions) → **Repository secrets**. Sin ese secreto el release automático no puede autenticarse.
+>
+> Nota: `DOCUMENTATION/all-features/es.md`, `DESIGN.md` y `README.md` se actualizan cuando el mapa cambia.

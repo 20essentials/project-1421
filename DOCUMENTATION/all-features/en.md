@@ -147,7 +147,8 @@ stefanolunardi-photographer
 │
 ├── CI/CD and environment
 │   ├── Push/PR CI → .github/workflows/ci.yml (npm ci, check, test)
-│   ├── Release → .github/workflows/release.yml (workflow_dispatch / tag v*, Wix CLI)
+│   ├── Push release → ci.yml job `release`, gated by `needs: verify`, Wix CLI
+│   ├── GitHub secret → `WIX_API_KEY` (Repository secrets in the repo settings)
 │   ├── Environment variables → .env.example, src/shared/config.ts
 │   ├── Typed env schema → astro.config.mjs (PUBLIC_SITE_URL)
 │   ├── PR template and contribution → .github/pull_request_template.md, CONTRIBUTING.md
@@ -156,8 +157,7 @@ stefanolunardi-photographer
 ├── Documentation and skills
 │   ├── Repo instructions → AGENTS.md, CLAUDE.md
 │   ├── Design system → DESIGN.md
-│   ├── History → ROADMAP-DONE.md
-│   ├── Next steps → ROADMAP-NEXT-STEPS.md
+│   ├── Overview and milestones → README.md
 │   ├── Documentation tree → DOCUMENTATION/
 │   │   ├── How to start → DOCUMENTATION/how-to-start/en.md
 │   │   ├── What the client can do → DOCUMENTATION/client-can-do/en.md
@@ -172,10 +172,11 @@ stefanolunardi-photographer
     └── PDFs → stefano-lunardi-assets/pdfs/
 
 PENDING (not implemented yet)
-├── Multi-language DE / EN → ROADMAP-NEXT-STEPS.md
-├── Own domain + Search Console signup → ROADMAP-NEXT-STEPS.md
-├── Connecting GA4 / GTM / Meta in the Wix dashboard → ROADMAP-NEXT-STEPS.md
-└── Review of per-page titles/descriptions with the client → ROADMAP-NEXT-STEPS.md
+├── Own domain + Search Console signup
+├── Connecting GA4 / GTM / Meta in the Wix dashboard
+└── Review of per-page titles/descriptions with the client
 ```
 
-> Note: `DOCUMENTATION/all-features/en.md`, `DESIGN.md` and the roadmaps are updated when the map changes.
+> Before pushing, add `WIX_API_KEY` in [repository settings](https://github.com/20essentials/project-1421/settings) → [Secrets and variables → Actions](https://github.com/20essentials/project-1421/settings/secrets/actions) → **Repository secrets**. Without it the automatic release cannot authenticate.
+>
+> Note: `DOCUMENTATION/all-features/en.md`, `DESIGN.md` and `README.md` are updated when the map changes.

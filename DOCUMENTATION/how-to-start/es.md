@@ -97,7 +97,7 @@ npm run dev:fg
 
 Espera el banner `astro ... ready in ... ms` y abre `http://localhost:4321`. Usa `dev:fg`, no `npm run dev`: el Wix fork de Astro obliga a modo background para agentes y aborta por timeout. Si el puerto 4321 está ocupado, mata el proceso que lo escucha antes de arrancar (`netstat -ano | grep :4321` → `taskkill //PID <pid> //F`).
 
-## 7. Verificaciones y release
+## 7. Verificaciones, secreto de GitHub y release
 
 ```bash
 npm run check          # astro check: 0 errores, 0 warnings, 0 hints
@@ -106,7 +106,15 @@ npm run test:e2e       # Playwright (comportamiento en navegador)
 npm run format:check   # Prettier
 ```
 
-Un cambio de código NO se publica automáticamente: solo termina verificado (`astro check`, tests, screenshots). Despliega/publica SOLO por orden explícita, con los comandos `.opencode/commands/deploy.md` o `.opencode/commands/commit-and-deploy.md` — nunca por iniciativa propia.
+### Secreto de GitHub para el release (necesario para publicar)
+
+Cada push dispara el workflow `CI`: los pull requests solo ejecutan las verificaciones, mientras que un push también despliega si pasan `npm run check` y `npm test`. El job `release` se autentica con el secreto de repositorio `WIX_API_KEY`. Configúralo antes del primer push:
+
+[Repository settings](https://github.com/20essentials/project-1421/settings) → [Secrets and variables → Actions](https://github.com/20essentials/project-1421/settings/secrets/actions) → **Repository secrets** → **New repository secret** → Name: `WIX_API_KEY`.
+
+Usa una clave de API de Wix de la cuenta que posee el sitio de `wix.config.json`. No la subas al repo ni la pegues en `.env.local`; solo existe en GitHub Actions.
+
+El release ocurre solo cuando haces un push explícitamente con `.opencode/commands/deploy.md` o `.opencode/commands/commit-and-deploy.md`. Esos comandos no prueban ni publican en local: GitHub Actions hace ambas cosas en su propio entorno.
 
 ## 8. Dónde está el contenido
 

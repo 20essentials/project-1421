@@ -127,7 +127,7 @@ Repeat the measurement at least three times. The Wix edge varies; a single run i
 
 ## 6. Publishing rules
 
-- A code change ends verified, **not published**.
-- Publish only with an explicit order, following `.opencode/commands/deploy.md` or `.opencode/commands/commit-and-deploy.md`.
+- A push triggers CI: checks run on every push and pull request; the `release` job deploys only if they pass.
+- Publish only with an explicit order, following `.opencode/commands/deploy.md` or `.opencode/commands/commit-and-deploy.md` (they only push to `origin/main`). Configure `WIX_API_KEY` in the repository secrets first, as shown in [how to start](../how-to-start/en.md).
 - Do not run `git push --force` if the remote is ahead; ask how to proceed.
 - If the score is still below 90 after disabling Wix scripts, document the blocker in `docs/wix-platform-issues.md` and accept the real number instead of massaging the measurement.
