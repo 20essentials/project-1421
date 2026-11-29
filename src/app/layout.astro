@@ -51,9 +51,9 @@ const newsletterForm: FormDto | null = newsletterFormResult;
 
 // Business info from the dashboard (Settings > Business Info) with the studio's
 // values as fallback — the page renders the same whether the owner filled the
-// dashboard fields or not. The favicon follows the same idea: Wix serves the
-// dashboard favicon (Settings > Website settings) at /favicon.ico on its own,
-// and the local PNG set below is the fallback for the higher-resolution icons.
+// dashboard fields or not. The favicon is the owner's public/favicon.ico artwork:
+// Wix owns /favicon.ico and hijacks /favicon.svg at the edge, so every icon link
+// uses the Media Manager copies of that original design.
 const info: SiteInfo = siteInfoResult ?? SITE_INFO_FALLBACKS;
 
 const locale = currentLocale(Astro.url, Astro.request.headers);
@@ -230,8 +230,8 @@ const structuredData = JSON.stringify({
       </script>
     )}
     <link rel="icon" href="https://static.wixstatic.com/shapes/600582_b61128900f3b4f5da3e8d3fed66528e7.svg" type="image/svg+xml" />
-    <link rel="icon" href="https://static.wixstatic.com/media/600582_8da5d525d72249298e640322b076e8f3~mv2.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="https://static.wixstatic.com/media/600582_2ae8b80b777540379b8366b38a897034~mv2.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="https://static.wixstatic.com/media/600582_afb9194190eb4a0d8ae4270bb4b1528a~mv2.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="https://static.wixstatic.com/media/600582_29f4c660cf23466faf7aa18243106a14~mv2.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="https://static.wixstatic.com/media/600582_c34d60f8b90240a1a671dc9b83c6c3b0~mv2.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#1a1d23" />

@@ -127,9 +127,11 @@ cache keys, so a poisoned browser cache entry is abandoned on the next deploy.
   `public/favicon.svg` is real SVG and works in dev/preview builds) — when
   testing SVG favicon behavior, verify against the actual served bytes.
   **Final fix 2026-11-26:** no head or manifest link points at `/favicon.svg`
-  anymore; they use the Wix-hosted SVG URL. The dashboard ICO was also invisible
-  and is no longer linked; 16x16/32x32 use simplified PNGs from the same
-  black/white design because the original SVG has 0 near-white pixels at 16x16.
+   anymore; they use the Wix-hosted SVG URL. The dashboard ICO was also invisible
+   and is no longer linked; 16x16/32x32 use simplified PNGs from the same
+   black/white design because the original SVG has 0 near-white pixels at 16x16.
+   **Superseded 2026-11-29 by §11:** the simplified small-size S was not the
+   owner's artwork; see §11.
 
 **Residual risk / what to watch:** if the AppId error ever becomes an
 "expose function" error naming one of OUR app IDs, an embedded-script or
@@ -423,3 +425,31 @@ resource to list, so an empty manifest is the honest value.
 dashboard/API-owned (see §5); do not add local files to override them. Verify
 `/.well-known/ard.json` against the live site only after a release — before this
 change it was 404, and Wix may still reserve `.well-known` paths at the edge.
+
+## 11. A legibility workaround changed the owner's favicon into a different, smaller "S"
+
+**Status:** fixed 2026-11-29 in code (not yet released at the time of writing).
+
+**Symptom.** The owner reported the browser tab showed "una s chica que yo nunca
+pedí" and asked that `public/favicon.ico` be respected.
+
+**Evidence.** The 16x16/32x32 PNGs linked from `src/app/layout.astro` and
+`src/pages/404.astro` (`600582_2ae8b80b…`, `600582_8da5d525…`) were a new,
+bold white S drawn in the 2026-11-26 legibility fix (§3), not the owner's file.
+Rasterizing both at 32x32 confirmed they differ from `public/favicon.ico`, whose
+ICO entries are the same thin S on a dark rounded square as the linked Wix SVG
+(`600582_b6112890…`). The live site still serves a separate, effectively
+transparent 16x16 ICO from the Wix dashboard at `/favicon.ico` — that route is
+Wix-owned, so it is not linked.
+
+**Fix.** Extracted the 16x16 and 32x32 PNG entries directly from
+`public/favicon.ico`, uploaded them to Media Manager (two-step
+`generate-upload-url` + PUT, both `READY`), and pointed every `<link rel=icon>`
+at those byte-identical Wix-hosted URLs. SVG and manifest icons already used
+the same original design; no head link points at `/favicon.ico` or
+`/favicon.svg`. The e2e favicon spec now rejects the simplified URLs.
+
+**Residual risk / what to watch:** the original thin S has very few bright
+pixels at 16x16, so it is subtle in the tab — this is the owner's chosen design,
+not the legibility variant. If Wix changes its dashboard favicon, the head
+links still win; re-check with `curl … | grep 'rel="icon"'` after a release.

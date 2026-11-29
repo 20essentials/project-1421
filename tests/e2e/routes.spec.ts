@@ -2,8 +2,10 @@ import { expect, test } from "@playwright/test";
 
 const routes = ["/", "/portfolio", "/il-mio-metodo", "/chi-sono", "/location", "/investimento", "/blog", "/faq", "/contatti", "/recensioni", "/awards", "/fine-art", "/impressum", "/legal", "/legal/termini-e-condizioni", "/legal/privacy", "/legal/accessibilita", "/legal/avviso-legale"];
 const iconSvgUrl = "https://static.wixstatic.com/shapes/600582_b61128900f3b4f5da3e8d3fed66528e7.svg";
-const icon16Url = "https://static.wixstatic.com/media/600582_2ae8b80b777540379b8366b38a897034~mv2.png";
-const icon32Url = "https://static.wixstatic.com/media/600582_8da5d525d72249298e640322b076e8f3~mv2.png";
+const icon16Url = "https://static.wixstatic.com/media/600582_29f4c660cf23466faf7aa18243106a14~mv2.png";
+const icon32Url = "https://static.wixstatic.com/media/600582_afb9194190eb4a0d8ae4270bb4b1528a~mv2.png";
+const simplifiedIcon16Url = "https://static.wixstatic.com/media/600582_2ae8b80b777540379b8366b38a897034~mv2.png";
+const simplifiedIcon32Url = "https://static.wixstatic.com/media/600582_8da5d525d72249298e640322b076e8f3~mv2.png";
 
 test.describe("site routes", () => {
   for (const route of routes) {
@@ -17,7 +19,7 @@ test.describe("site routes", () => {
 });
 
 test.describe("favicon", () => {
-  test("uses Wix-hosted icons and a legible small-size variant", async ({ page }) => {
+  test("uses Wix-hosted copies of the original favicon.ico at every size", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
     const hrefs = await page.locator("head link[rel='icon']").evaluateAll((nodes) =>
@@ -26,6 +28,8 @@ test.describe("favicon", () => {
     expect(hrefs).toContain(iconSvgUrl);
     expect(hrefs).toContain(icon16Url);
     expect(hrefs).toContain(icon32Url);
+    expect(hrefs).not.toContain(simplifiedIcon16Url);
+    expect(hrefs).not.toContain(simplifiedIcon32Url);
     expect(hrefs).not.toContain("/favicon.ico");
 
     const manifest = await page.request.get("/site.webmanifest");
@@ -39,6 +43,7 @@ test.describe("favicon", () => {
       nodes.map((node) => node.getAttribute("href")),
     );
     expect(notFoundHrefs).toContain(icon16Url);
+    expect(notFoundHrefs).not.toContain(simplifiedIcon16Url);
     expect(notFoundHrefs).not.toContain("/favicon.ico");
   });
 });
