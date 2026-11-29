@@ -45,14 +45,15 @@ API docs: `https://www.opengraph.to/api`.
 
 ## Current live homepage result
 
-Verified from the API on 2026-11-29 (after the dashboard SEO write; the
-duplicate-H1 fix below is local and not yet released):
+Verified from the API on 2026-11-29 after the accent-free homepage SEO rewrite
+(published from the Wix dashboard SEO settings); the duplicate-H1 fix below is
+local and not yet released:
 
 ```json
 {
   "url": "https://stefano-lunardi-d960960gm-0f09.wix-site-host.com",
-  "title": "Stefano Lunardi | Fotografo Matrimoni Italia Austria",
-  "description": "Matrimoni come opere d'arte, non come catene di montaggio. Destination wedding tra Italia e Austria: ogni scatto è un quadro d'arte.",
+  "title": "Stefano Lunardi | Fotografo di Matrimoni",
+  "description": "Matrimoni come opere d'arte, non come catene di montaggio. Destination wedding tra Italia e Austria: ogni scatto racconta una storia da ricordare.",
   "siteName": "Stefano Lunardi",
   "type": "website",
   "locale": "it_IT",
@@ -67,8 +68,8 @@ duplicate-H1 fix below is local and not yet released):
     "card": "summary_large_image",
     "site": "@stefanolunardiphoto",
     "creator": "@stefanolunardiphoto",
-    "title": "Stefano Lunardi | Fotografo Matrimoni Italia Austria",
-    "description": "Matrimoni come opere d'arte, non come catene di montaggio. Destination wedding tra Italia e Austria: ogni scatto è un quadro d'arte.",
+    "title": "Stefano Lunardi | Fotografo di Matrimoni",
+    "description": "Matrimoni come opere d'arte, non come catene di montaggio. Destination wedding tra Italia e Austria: ogni scatto racconta una storia da ricordare.",
     "image": "https://static.wixstatic.com/media/600582_4c52a05bbf904a389af38932582dab78~mv2.jpg/v1/fill/w_1200,h_630,al_c/600582_4c52a05bbf904a389af38932582dab78~mv2.jpg"
   },
   "favicon": "https://static.wixstatic.com/shapes/600582_b61128900f3b4f5da3e8d3fed66528e7.svg",

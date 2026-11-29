@@ -453,3 +453,30 @@ the same original design; no head link points at `/favicon.ico` or
 pixels at 16x16, so it is subtle in the tab — this is the owner's chosen design,
 not the legibility variant. If Wix changes its dashboard favicon, the head
 links still win; re-check with `curl … | grep 'rel="icon"'` after a release.
+
+## 12. Accented dashboard SEO text is corrupted in link previews
+
+**Status:** fixed 2026-11-29 for the homepage by rewriting the copy
+accent-free (dashboard SEO write, no app change).
+
+**Symptom.** The owner reported that WhatsApp shows letters like `è` in the
+site title/description as a `?`-style replacement character, while apostrophes
+such as `d'oro` render fine.
+
+**Evidence.** `GET .../item-seo-tags/STATIC_PAGE/${siteId}_HOME` returned both the
+`description` and `og:description` as `Matrimoni come opere d'arte, non come
+catene di montaggio. Destination wedding tra Italia e Austria: ogni scatto
+\uFFFD un quadro d'arte.` — the `è` had already become U+FFFD in Wix's own SEO
+item, not in Astro's emitted head. The local fallback in `src/app/layout.astro`
+was already accent-free.
+
+**Fix.** One `PATCH .../STATIC_PAGE/${siteId}_HOME` with the complete Get tag set
+and `publish: true` replaced those two descriptions with `… ogni scatto
+racconta una storia da ricordare.` and aligned `og:title` with the SEO title.
+Verified in the rendered head and through OpenGraph.to: title, description and
+all social tags now contain zero accented Latin characters or U+FFFD.
+
+**Residual risk / what to watch:** other dashboard-managed static pages still
+have accented SEO copy (`portfolio`, `faq`, `chi-sono`, `il-mio-metodo`, legal
+pages). Rewrite those too if they are shared in chat previews; do not assume
+Wix will preserve accented characters in dashboard SEO fields.
