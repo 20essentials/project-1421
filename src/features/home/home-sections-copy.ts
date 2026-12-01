@@ -1,25 +1,7 @@
 import type { Locale } from "@/features/i18n/locale";
 
-interface TitleLine {
-  before: string;
-  em: string;
-  after: string;
-}
-
-interface TextStep {
-  title: string;
-  copy: string;
-}
-
 interface MethodStep {
   eyebrow: string;
-  copy: string;
-}
-
-interface DeliveryStep {
-  number: string;
-  unit: string;
-  title: string;
   copy: string;
 }
 
@@ -59,17 +41,7 @@ export interface HomeSectionsCopy {
     steps: MethodStep[];
     cta: string;
   };
-  percorso: {
-    eyebrow: string;
-    title: TitleLine[];
-    intro: string;
-    steps: TextStep[];
-  };
-  delivery: {
-    eyebrow: string;
-    title: string;
-    steps: DeliveryStep[];
-  };
+
   stats: {
     ariaLabel: string;
     items: Stat[];
@@ -124,54 +96,7 @@ export const HOME_SECTIONS_COPY: Record<Locale, HomeSectionsCopy> = {
       ],
       cta: "Leggi tutto il metodo",
     },
-    percorso: {
-      eyebrow: "IL PERCORSO INSIEME",
-      title: [
-        { before: "CI VEDIAMO ", em: "tre", after: "" },
-        { before: "", em: "volte", after: " PRIMA DEL" },
-        { before: "GRANDE GIORNO", em: "", after: "" },
-      ],
-      intro:
-        "Il giorno del matrimonio non sarò un fornitore appena arrivato, ma una presenza che conoscete già. E questo si vede in ogni fotografia.",
-      steps: [
-        {
-          title: "Ci conosciamo:",
-          copy: "Parliamo di voi prima che del matrimonio: come vi siete incontrati, chi sarà con voi, cosa vi mette a vostro agio davanti all'obiettivo.",
-        },
-        {
-          title: "Disegniamo la giornata:",
-          copy: "Ripercorriamo insieme il programma: luoghi, orari, la luce che troveremo. Così quel giorno potrò guardare voi, non l'orologio.",
-        },
-        {
-          title: "Gli ultimi dettagli:",
-          copy: "Qualche giorno prima ci risentiamo per chiudere ogni cosa. Arrivate al matrimonio sereni, senza pensieri e senza sorprese.",
-        },
-      ],
-    },
-    delivery: {
-      eyebrow: "COSA RICEVETE",
-      title: "LE VOSTRE FOTOGRAFIE, con i tempi giusti",
-      steps: [
-        {
-          number: "7",
-          unit: "GIORNI",
-          title: "Un'anteprima",
-          copy: "Una prima selezione, mentre l'emozione della giornata è ancora viva.",
-        },
-        {
-          number: "15",
-          unit: "GIORNI",
-          title: "Il racconto completo",
-          copy: "Tutto il matrimonio, su pellicola e in digitale, sviluppato e selezionato da me.",
-        },
-        {
-          number: "3",
-          unit: "SETTIMANE",
-          title: "Da tenere tra le mani",
-          copy: "Un album, una scatola di stampe fine art o una piccola mostra: lo scegliamo insieme.",
-        },
-      ],
-    },
+
     reviews: {
       eyebrow: "Le parole degli sposi",
       title: "Le recensioni, una per una",
@@ -245,54 +170,7 @@ export const HOME_SECTIONS_COPY: Record<Locale, HomeSectionsCopy> = {
       ],
       cta: "Lee todo sobre el método",
     },
-    percorso: {
-      eyebrow: "EL CAMINO JUNTOS",
-      title: [
-        { before: "NOS VEMOS ", em: "tres", after: "" },
-        { before: "", em: "veces", after: " ANTES DEL" },
-        { before: "GRAN DÍA", em: "", after: "" },
-      ],
-      intro:
-        "El día de la boda no seré un proveedor que acaba de llegar, sino una persona a la que ya conocéis. Y eso se ve en cada fotografía.",
-      steps: [
-        {
-          title: "Nos conocemos:",
-          copy: "Hablamos de vosotros antes que de la boda: cómo os conocisteis, quién estará con vosotros, qué os pone a gusto frente a la cámara.",
-        },
-        {
-          title: "Diseñamos el día:",
-          copy: "Repasamos juntos el programa: lugares, horarios, la luz que encontraremos. Así ese día podré miraros a vosotros, no al reloj.",
-        },
-        {
-          title: "Los últimos detalles:",
-          copy: "Unos días antes volvemos a hablar para cerrar todo. Llegad a la boda tranquilos, sin preocupaciones y sin sorpresas.",
-        },
-      ],
-    },
-    delivery: {
-      eyebrow: "QUÉ RECIBÍS",
-      title: "VUESTRAS FOTOGRAFÍAS, con los plazos adecuados",
-      steps: [
-        {
-          number: "7",
-          unit: "DÍAS",
-          title: "Un adelanto",
-          copy: "Una primera selección, mientras la emoción del día sigue viva.",
-        },
-        {
-          number: "15",
-          unit: "DÍAS",
-          title: "La historia completa",
-          copy: "Toda la boda, en película y en digital, revelada y seleccionada por mí.",
-        },
-        {
-          number: "3",
-          unit: "SEMANAS",
-          title: "Para tener en las manos",
-          copy: "Un álbum, una caja de copias fine art o una pequeña exposición: lo elegimos juntos.",
-        },
-      ],
-    },
+
     reviews: {
       eyebrow: "Las palabras de los novios",
       title: "Las reseñas, una por una",
@@ -366,54 +244,7 @@ export const HOME_SECTIONS_COPY: Record<Locale, HomeSectionsCopy> = {
       ],
       cta: "Read the whole method",
     },
-    percorso: {
-      eyebrow: "THE JOURNEY TOGETHER",
-      title: [
-        { before: "WE MEET ", em: "three", after: "" },
-        { before: "", em: "times", after: " BEFORE THE" },
-        { before: "BIG DAY", em: "", after: "" },
-      ],
-      intro:
-        "On your wedding day I won't be a supplier who has just arrived, but a presence you already know. And that shows in every photograph.",
-      steps: [
-        {
-          title: "We get to know each other:",
-          copy: "We talk about you before we talk about the wedding: how you met, who will be with you, what makes you feel at ease in front of the camera.",
-        },
-        {
-          title: "We design the day:",
-          copy: "We walk through the schedule together: places, timings, the light we'll find. So on the day I can look at you, not at my watch.",
-        },
-        {
-          title: "The final details:",
-          copy: "A few days earlier we touch base to close every loose end. You arrive at your wedding calm, carefree and with no surprises.",
-        },
-      ],
-    },
-    delivery: {
-      eyebrow: "WHAT YOU RECEIVE",
-      title: "YOUR PHOTOGRAPHS, on the right timeline",
-      steps: [
-        {
-          number: "7",
-          unit: "DAYS",
-          title: "A first look",
-          copy: "An initial selection, while the emotion of the day is still alive.",
-        },
-        {
-          number: "15",
-          unit: "DAYS",
-          title: "The full story",
-          copy: "The whole wedding, on film and digital, developed and selected by me.",
-        },
-        {
-          number: "3",
-          unit: "WEEKS",
-          title: "Something to hold",
-          copy: "An album, a box of fine-art prints or a small exhibition: we choose together.",
-        },
-      ],
-    },
+
     reviews: {
       eyebrow: "Words from the newlyweds",
       title: "The reviews, one by one",
@@ -487,54 +318,7 @@ export const HOME_SECTIONS_COPY: Record<Locale, HomeSectionsCopy> = {
       ],
       cta: "Die ganze Methode lesen",
     },
-    percorso: {
-      eyebrow: "DER WEG ZUSAMMEN",
-      title: [
-        { before: "WIR SEHEN UNS ", em: "dreimal", after: "" },
-        { before: "", em: "vor", after: " DEM GROSSEN" },
-        { before: "TAG", em: "", after: "" },
-      ],
-      intro:
-        "Am Hochzeitstag bin ich kein gerade angekommener Dienstleister, sondern ein Mensch, den Sie bereits kennen. Und das sieht man in jedem Foto.",
-      steps: [
-        {
-          title: "Wir lernen uns kennen:",
-          copy: "Wir sprechen über Sie, bevor wir über die Hochzeit sprechen: wie Sie sich kennengelernt haben, wer bei Ihnen sein wird, was Sie vor der Kamera entspannt.",
-        },
-        {
-          title: "Wir gestalten den Tag:",
-          copy: "Wir gehen den Ablauf gemeinsam durch: Orte, Zeiten, das Licht, das wir finden. Damit ich an jenem Tag Sie ansehen kann – nicht die Uhr.",
-        },
-        {
-          title: "Die letzten Details:",
-          copy: "Ein paar Tage später melden wir uns noch einmal, um alles abzuschließen. Sie kommen gelassen zur Hochzeit, ohne Sorgen und ohne Überraschungen.",
-        },
-      ],
-    },
-    delivery: {
-      eyebrow: "WAS SIE BEKOMMEN",
-      title: "IHRE FOTOS, im richtigen Tempo",
-      steps: [
-        {
-          number: "7",
-          unit: "TAGE",
-          title: "Ein erster Blick",
-          copy: "Eine erste Auswahl, während die Emotion des Tages noch lebendig ist.",
-        },
-        {
-          number: "15",
-          unit: "TAGE",
-          title: "Die ganze Geschichte",
-          copy: "Die gesamte Hochzeit, auf Film und digital, von mir entwickelt und ausgewählt.",
-        },
-        {
-          number: "3",
-          unit: "WOCHEN",
-          title: "Zum Anfassen",
-          copy: "Ein Album, eine Box mit Fine-Art-Abzügen oder eine kleine Ausstellung: wir entscheiden gemeinsam.",
-        },
-      ],
-    },
+
     reviews: {
       eyebrow: "Worte der Brautpaare",
       title: "Die Rezensionen, eine nach der anderen",

@@ -8,9 +8,6 @@ describe("HOME_SECTIONS_COPY", () => {
     for (const locale of LOCALES) {
       const copy = HOME_SECTIONS_COPY[locale];
       expect(copy.method.steps).toHaveLength(base.method.steps.length);
-      expect(copy.percorso.title).toHaveLength(base.percorso.title.length);
-      expect(copy.percorso.steps).toHaveLength(base.percorso.steps.length);
-      expect(copy.delivery.steps).toHaveLength(base.delivery.steps.length);
       expect(copy.stats.items).toHaveLength(base.stats.items.length);
       expect(copy.aboutCv).not.toBe("");
       expect(copy.weddingVideo.title).not.toBe("");
@@ -37,10 +34,7 @@ describe("HOME_SECTIONS_COPY", () => {
       base.method.title,
       base.method.lead,
       base.method.cta,
-      base.percorso.eyebrow,
-      base.percorso.intro,
-      base.delivery.eyebrow,
-      base.delivery.title,
+
       base.weddingVideo.title,
       base.weddingVideo.text,
       base.weddingVideo.cta,
@@ -61,13 +55,7 @@ describe("HOME_SECTIONS_COPY", () => {
     }
   });
 
-  it("gives every percorso title line visible text", () => {
-    for (const locale of LOCALES) {
-      for (const line of HOME_SECTIONS_COPY[locale].percorso.title) {
-        expect(line.before + line.em + line.after).not.toBe("");
-      }
-    }
-  });
+
 });
 
 describe("localizedGridTitle", () => {

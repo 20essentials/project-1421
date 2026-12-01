@@ -6,13 +6,6 @@ const EXPECTED = {
     methodTitle: "EL MÉTODO Fusion",
     methodStep: "El tiempo de la película",
     methodCta: "Lee todo sobre el método",
-    percorsoEyebrow: "EL CAMINO JUNTOS",
-    percorsoIntro: "El día de la boda no seré un proveedor que acaba de llegar",
-    percorsoStep: "Diseñamos el día:",
-    percorsoWord: "tres",
-    deliveryTitle: "VUESTRAS FOTOGRAFÍAS, con los plazos adecuados",
-    deliveryUnit: "DÍAS",
-    deliveryStep: "La historia completa",
     gridTitle: "MOMENTOS REALES, compuestos con elegancia",
     reviewsTitle: "Las reseñas, una por una",
     reviewsIntro: "Historias reales, contadas con las palabras de quienes las vivieron.",
@@ -24,13 +17,6 @@ const EXPECTED = {
     methodTitle: "THE Fusion METHOD",
     methodStep: "The pace of film",
     methodCta: "Read the whole method",
-    percorsoEyebrow: "THE JOURNEY TOGETHER",
-    percorsoIntro: "On your wedding day I won't be a supplier who has just arrived",
-    percorsoStep: "We design the day:",
-    percorsoWord: "three",
-    deliveryTitle: "YOUR PHOTOGRAPHS, on the right timeline",
-    deliveryUnit: "DAYS",
-    deliveryStep: "The full story",
     gridTitle: "REAL MOMENTS, composed with elegance",
     reviewsTitle: "The reviews, one by one",
     reviewsIntro: "Real stories, told in the words of the people who lived them.",
@@ -42,13 +28,6 @@ const EXPECTED = {
     methodTitle: "DIE Fusion-METHODE",
     methodStep: "Die Zeit des Films",
     methodCta: "Die ganze Methode lesen",
-    percorsoEyebrow: "DER WEG ZUSAMMEN",
-    percorsoIntro: "Am Hochzeitstag bin ich kein gerade angekommener Dienstleister",
-    percorsoStep: "Wir gestalten den Tag:",
-    percorsoWord: "dreimal",
-    deliveryTitle: "IHRE FOTOS, im richtigen Tempo",
-    deliveryUnit: "TAGE",
-    deliveryStep: "Die ganze Geschichte",
     gridTitle: "ECHTE MOMENTE, mit Eleganz komponiert",
     reviewsTitle: "Die Rezensionen, eine nach der anderen",
     reviewsIntro: "Echte Geschichten, erzählt mit den Worten derer, die sie erlebt haben.",
@@ -88,17 +67,8 @@ for (const [locale, expected] of Object.entries(EXPECTED)) {
       `/${locale}/il-mio-metodo`,
     );
 
-    const percorso = page.locator("#il-percorso");
-    await expect(percorso.getByText(expected.percorsoEyebrow)).toBeVisible();
-    await expect(percorso.locator("#percorso-title")).toContainText(expected.percorsoWord);
-    await expect(percorso.getByText(expected.percorsoIntro, { exact: false })).toBeVisible();
-    await expect(percorso.getByRole("heading", { name: expected.percorsoStep })).toBeVisible();
-    await expect(percorso.locator("ol > li")).toHaveCount(3);
-
-    const delivery = page.locator("#cosa-ricevete");
-    await expect(delivery.getByRole("heading", { level: 2, name: expected.deliveryTitle })).toBeVisible();
-    await expect(delivery.getByText(expected.deliveryUnit).first()).toBeVisible();
-    await expect(delivery.getByRole("heading", { name: expected.deliveryStep })).toBeVisible();
+    await expect(page.locator("#il-percorso")).toHaveCount(0);
+    await expect(page.locator("#cosa-ricevete")).toHaveCount(0);
 
     await expect(page.locator("#dove-fotografo")).toHaveCount(0);
     await expect(page.locator("#foto-e-video")).toHaveCount(0);
@@ -129,7 +99,7 @@ test("switching language keeps the reader at the same home section", async ({ pa
 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/it/", { waitUntil: "domcontentloaded" });
-  await page.locator("#cosa-ricevete").scrollIntoViewIfNeeded();
+  await page.locator("#recensioni-home").scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const before = await page.evaluate(() => window.scrollY);
   expect(before).toBeGreaterThan(1000);
@@ -142,7 +112,7 @@ test("switching language keeps the reader at the same home section", async ({ pa
   expect(page.url()).toContain("/es");
   const after = await page.evaluate(() => window.scrollY);
   expect(Math.abs(after - before)).toBeLessThan(150);
-  await expect(page.locator("#cosa-ricevete h2")).toContainText("VUESTRAS FOTOGRAFÍAS");
+  await expect(page.locator("#recensioni-home h2")).toContainText("Las reseñas, una por una");
   expect(problems).toEqual([]);
 });
 
