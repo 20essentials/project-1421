@@ -10,14 +10,14 @@
 // the app): there the sweep asserts a non-empty title instead of exactly one.
 import { expect, test } from "@playwright/test";
 
-const BASE = process.env.SWEEP_BASE_URL ?? "https://stefano-lunardi-d960960gm-0f09.wix-site-host.com";
+const BASE = process.env.SWEEP_BASE_URL ?? "https://stefano-lunardi-stefanolunardi-0f0e.wix-site-host.com";
 const TOLERANT_TITLE_ROUTES = ["/blog/", "/projects/"];
 
 type Expected = { h1?: string };
 
 const STATIC_ROUTES: Record<string, Expected> = {
   "/": {},
-  "/portfolio": { h1: "Every frame is a painting" },
+  "/portfolio": { h1: "Ogni fotogramma è un dipinto" },
   "/il-mio-metodo": {},
   "/chi-sono": {},
   "/location": {},
