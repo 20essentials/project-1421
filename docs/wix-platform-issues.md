@@ -510,3 +510,81 @@ build does not depend on the pull.
 (UUID); the instance id and public key are also non-secret, so repo *variables*
 are appropriate. Never commit `.env.local`. If the pull starts succeeding,
 remove any hardcoded copies to keep one source of truth.
+
+## 14. Portfolio dashboard project links collapse to the portfolio index in a headless site
+
+**Status:** worked around 2026-12-01 (`feat(portfolio): list visible projects on /portfolio`).
+
+**Symptom.** In Dashboard → Portfolio, the link shown for every project opens
+`https://www.stefanolunardi.it/portfolio` — the index — instead of that project,
+so each project looks like a broken link. The same page also shows
+"Non ci sono ancora progetti in evidenza" even though four projects exist.
+
+**Root cause.** The Wix Portfolio app derives a project's page URL from the site's
+Portfolio page. Here the headless Astro site registers `/portfolio` (index) and
+`/projects/[slug]` (project detail), but the route table served in
+`/_wix/pages.json` carries **no `appDefId`/`pageIdentifier` for the Portfolio
+app** (Blog, by contrast, registers `wix.blog.sub_pages.post`). With no
+Portfolio subpage declared, the dashboard has only the `/portfolio` page URL to
+link to, so every project resolves to the index. The "featured projects" panel
+is likewise a Wix-editor element that a headless frontend does not have.
+
+**Evidence.** `GET /portfolio/<slug>` and `GET /projects/<slug>` both answer 200;
+the nested patterns the app may build — `/portfolio/<collection>/<project>` and
+`/project-page/<slug>` — answer 404. `/_wix/pages.json` lists
+`/portfolio`, `/portfolio/[slug]` and `/projects/[slug]` with no Portfolio
+`appDefId`, while the blog routes carry theirs.
+
+**Fix.** `/portfolio` now lists visible **projects** (`project.hidden` is the
+visibility lever) and each card links to `/projects/<slug>`, which the dashboard
+can at least reach from the index. The earlier workaround of hiding a
+*collection* is no longer the correct control: to hide a work, hide its project.
+
+**Residual risk / what to watch.** The dashboard's own per-project link still
+opens the index, because the Portfolio app exposes no headless subpage
+registration; there is no way from this app to make Wix deep-link to a specific
+project. If Wix later adds a Portfolio `pageIdentifier` for headless routes,
+register `/projects/[slug]` and re-check that the dashboard links point at it.
+A project whose collection is hidden still renders at `/projects/<slug>`
+(visibility is per project now), while its collection page 404s.
+
+## 15. Portfolio images stored via API are broken in the dashboard unless `filename` and `focalPoint` are set
+
+**Status:** fixed on the site's content 2026-12-02 (PATCHed all four projects).
+
+**Symptom.** Projects and items created through the Portfolio REST API display
+fine on the headless frontend and every `static.wixstatic.com` URL answers 200,
+but the Wix dashboard's Portfolio editor shows broken cover/item images. Its
+image requests go to `https://static.wixstatic.com/media/undefined` (403).
+
+**Root cause.** The dashboard does not rebuild the image from `imageInfo.id` /
+`imageInfo.url` the way our frontend does. It reads `imageInfo.filename` and
+`image.focalPoint`; when the API-created `Image` omits them, the dashboard's
+media URL resolves to `/media/undefined`. `type: "UNDEFINED"` is not the cause:
+a project created by hand in the dashboard also stores `UNDEFINED`. The field
+`imageInfo.url` is not the lever either — the server recomputes it from `id` and
+width/height and ignores a supplied `wix:image://` URI, keeping only `filename`.
+
+**Evidence.** A hand-created dashboard project stored
+`coverImage.imageInfo.id`, `.url`, `.height`, `.width`, `.filename` and
+`focalPoint: {x:0.5, y:0.5}` with `type: UNDEFINED`. A test project created via
+the API with the same `id`/url but no `filename`/`focalPoint` stayed broken in
+the dashboard; after PATCHing both fields onto its cover and two items, the user
+confirmed the images render. AVIF vs imported JPEG renditions made no
+difference — both were broken with the fields missing and both rendered once
+the fields were present.
+
+**Fix.** For each project, PATCH the project and each item via
+`PATCH /portfolio/v1/projects/{id}` and `PATCH /portfolio/v1/items/{id}`,
+sending the full existing object with `imageInfo.filename` set to
+`imageInfo.id` and `focalPoint: {x:0.5, y:0.5}` on `coverImage` / `image`.
+Applied to all four projects (26+42+44+35 = 147 items), verified by GET;
+deleted the diagnostic test projects afterwards. No frontend code or release
+was involved — this is content stored in Wix.
+
+**Residual risk / what to watch.** Any future project/item created via the
+Portfolio REST API must include `filename` (= media id) and `focalPoint` or it
+will look fine on the site but broken in the dashboard. Single-item PATCH was
+used because the bulk-update portfolio endpoints' gateway URL is inconsistent
+between the docs' "Method API Endpoint" and its curl example; verify the real
+`publicUrl` before switching to a bulk call.
