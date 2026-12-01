@@ -4,7 +4,7 @@
 
 **A multilingual, editorial portfolio for a wedding and fine-art photographer — built with Astro on Wix Managed Headless.**
 
-[Live site](https://stefano-lunardi-d960960gm-0f09.wix-site-host.com) · [Wix dashboard](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876) · [Documentation](DOCUMENTATION/README.md) · [Design system](DESIGN.md) · [Contributing](CONTRIBUTING.md)
+[Live site](https://stefano-lunardi-stefanolunardi-0f0e.wix-site-host.com/) · [Wix dashboard](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876) · [Documentation](DOCUMENTATION/README.md) · [Design system](DESIGN.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -24,7 +24,7 @@ The visual language is deliberately quiet: monochrome UI, generous spacing, edit
 
 |                             |                                                                                                  |
 | --------------------------- | ------------------------------------------------------------------------------------------------ |
-| **Live site**               | <https://stefano-lunardi-d960960gm-0f09.wix-site-host.com>                                       |
+| **Live site**               | <https://stefano-lunardi-stefanolunardi-0f0e.wix-site-host.com/>                                       |
 | **Repository**              | <https://github.com/20essentials/project-1421> (`main`)                                          |
 | **Wix site ID**             | `b24dc2d0-f24b-4d97-b733-550f7c321876`                                                           |
 | **Stack**                   | Astro 7 (SSR) · React islands · Wix Managed Headless / `@wix/sdk` · Tailwind CSS v4 · TypeScript |
