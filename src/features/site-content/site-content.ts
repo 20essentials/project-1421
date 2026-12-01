@@ -17,7 +17,6 @@ const SITE_PAGE_COLLECTIONS = {
   contatti: "Contatti",
   "fine-art": "FineArt",
   location: "Location",
-  investimento: "Investimento",
   awards: "Awards",
   recensioni: "Recensioni",
   "termini-e-condizioni": "TerminiECondizioni",

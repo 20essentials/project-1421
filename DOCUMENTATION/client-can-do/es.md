@@ -62,7 +62,6 @@ aparece en el sitio en vivo, sin redeploy.
 | `/contatti`       | `Contatti`     | [Contatti](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Contatti)         |
 | `/fine-art`       | `FineArt`      | [Fine Art](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/FineArt)          |
 | `/location`       | `Location`     | [Location](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Location)         |
-| `/investimento`   | `Investimento` | [Investimento](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Investimento) |
 | `/awards`         | `Awards`       | [Awards](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Awards)             |
 | `/recensioni`     | `Recensioni`   | [Recensioni](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Recensioni)     |
 | `/legal` (cabecera)| `LegalIndex`  | [Documenti legali](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/LegalIndex) |
@@ -75,7 +74,7 @@ imágenes editables; los otros seis sellos quedan fijos), citas, cabecera FAQ y 
 las cuadrículas de las galerías mantienen su layout); en `/contatti` y
 `/recensioni` editas el texto de la cabecera (el formulario y las tarjetas de
 reseñas quedan fijos); en `/awards` son editables las listas de premios y exposiciones, la
-cuadrícula de sellos queda fija; `/fine-art`, `/location`, `/investimento`, `/il-mio-metodo` y
+cuadrícula de sellos queda fija; `/fine-art`, `/location`, `/il-mio-metodo` y
 `/chi-sono` son totalmente editables. El SEO de la página (título y descripción para Google) ya
 NO está en el CMS: se gestiona en los ajustes SEO, ver abajo.
 

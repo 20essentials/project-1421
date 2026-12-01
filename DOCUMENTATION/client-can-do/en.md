@@ -62,7 +62,6 @@ redeploy.
 | `/contatti`       | `Contatti`     | [Contatti](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Contatti)        |
 | `/fine-art`       | `FineArt`      | [Fine Art](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/FineArt)         |
 | `/location`       | `Location`     | [Location](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Location)        |
-| `/investimento`   | `Investimento` | [Investimento](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Investimento)|
 | `/awards`         | `Awards`       | [Awards](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Awards)            |
 | `/recensioni`     | `Recensioni`   | [Recensioni](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Recensioni)    |
 | `/legal` (header) | `LegalIndex`   | [Documenti legali](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/LegalIndex) |
@@ -75,7 +74,7 @@ stay fixed), quotes, FAQ header and the final call to action — the gallery gri
 their layout); on `/contatti` and `/recensioni` you edit the
 header text (the form and the review cards stay fixed); on `/awards` the
 awards lists and exhibitions are editable, the seals grid stays fixed; `/fine-art`,
-`/location`, `/investimento`, `/il-mio-metodo` and `/chi-sono` are fully editable. The page
+`/location`, `/il-mio-metodo` and `/chi-sono` are fully editable. The page
 SEO (title and description for Google) is NOT in the CMS anymore: it is managed in the SEO
 settings, see below.
 

@@ -61,7 +61,7 @@ A few consequences of this architecture are worth knowing:
 | Home            | `/` — five-scene scroll hero, about, art parallax, photo grid, awards wall, reviews, FAQ preview, wedding film, final CTA |
 | Portfolio       | `/portfolio`, `/portfolio/[slug]`, `/projects/[slug]` (`/projects` redirects to `/portfolio`)                             |
 | Blog ("Storie") | `/blog`, `/blog/[...slug]`, `/blog/category/[slug]`, `/blog/tag/[slug]`                                                   |
-| Editorial       | `/chi-sono`, `/il-mio-metodo`, `/fine-art`, `/location`, `/investimento`, `/awards`, `/recensioni`, `/contatti`           |
+| Editorial       | `/chi-sono`, `/il-mio-metodo`, `/fine-art`, `/location`, `/awards`, `/recensioni`, `/contatti`                             |
 | Legal           | `/impressum` and the pages under `/legal/` (privacy, cookie policy, terms, accessibility, …)                              |
 | System          | interactive `/404`, `/sitemap-full.xml`, `/robots.txt`                                                                    |
 
@@ -83,7 +83,7 @@ The owner manages everything from the Wix dashboard; no developer is needed for 
 
 | Content                                                                                         | Managed in                                                    |
 | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Home, method, bio, contact, fine art, location, investment, awards, reviews, 404, legal headers | `SINGLE_ITEM` CMS collections (one form-like record per page) |
+| Home, method, bio, contact, fine art, location, awards, reviews, 404, legal headers | `SINGLE_ITEM` CMS collections (one form-like record per page) |
 | Posts, categories, tags, comments, writers                                                      | Wix Blog                                                      |
 | Portfolios, collections, projects and their images                                              | Wix Portfolio                                                 |
 | Questions and categories                                                                        | Wix FAQ                                                       |

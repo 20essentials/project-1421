@@ -5,7 +5,6 @@ export const primaryNav: NavPath[] = [
   { href: "/il-mio-metodo", labelKey: "navMethod" },
   { href: "/chi-sono", labelKey: "navAbout" },
   { href: "/location", labelKey: "navLocation" },
-  { href: "/investimento", labelKey: "navInvestment" },
   { href: "/blog", labelKey: "navStories" },
   { href: "/recensioni", labelKey: "navReviews" },
   { href: "/faq", labelKey: "navFaq" },

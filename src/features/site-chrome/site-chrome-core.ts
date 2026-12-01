@@ -21,7 +21,6 @@ export const SITE_CHROME_FALLBACKS: SiteChromeLabels = {
   navMethod: "Il metodo",
   navAbout: "Chi sono",
   navLocation: "Location",
-  navInvestment: "Investimento",
   navStories: "Storie",
   navReviews: "Recensioni",
   navFaq: "FAQ",

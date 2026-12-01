@@ -22,7 +22,6 @@ stefanolunardi-photographer
 │   ├── Chi sono → src/pages/chi-sono.astro
 │   ├── Il mio metodo → src/pages/il-mio-metodo.astro
 │   ├── Location → src/pages/location.astro
-│   ├── Investimento → src/pages/investimento.astro
 │   ├── Recensioni → src/pages/recensioni.astro
 │   ├── Awards → src/pages/awards.astro
 │   ├── Fine art → src/pages/fine-art.astro

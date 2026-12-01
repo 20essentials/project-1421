@@ -62,7 +62,6 @@ sito in tempo reale, senza redeploy.
 | `/contatti`       | `Contatti`     | [Contatti](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Contatti)         |
 | `/fine-art`       | `FineArt`      | [Fine Art](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/FineArt)          |
 | `/location`       | `Location`     | [Location](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Location)         |
-| `/investimento`   | `Investimento` | [Investimento](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Investimento) |
 | `/awards`         | `Awards`       | [Awards](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Awards)             |
 | `/recensioni`     | `Recensioni`   | [Recensioni](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/Recensioni)     |
 | `/legal` (testata)| `LegalIndex`   | [Documenti legali](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876/wix-cms/data/LegalIndex) |
@@ -75,7 +74,7 @@ gli altri sei sigilli restano fissi), citazioni, testata FAQ e invito finale —
 gallerie mantengono il loro layout); in `/contatti` e `/recensioni`
 modifichi il testo dell'intestazione (il modulo e le card delle recensioni restano
 fissi); in `/awards` sono modificabili gli elenchi di premi e mostre, la griglia dei sigilli
-resta fissa; `/fine-art`, `/location`, `/investimento`, `/il-mio-metodo` e `/chi-sono` sono
+resta fissa; `/fine-art`, `/location`, `/il-mio-metodo` e `/chi-sono` sono
 completamente modificabili. Il SEO della pagina (titolo e descrizione per Google) NON è più
 nel CMS: si gestisce nelle impostazioni SEO, vedi sotto.
 

@@ -10,7 +10,6 @@
         { "label": "Email", "kind": "email", "required": true },
         { "label": "Data del matrimonio", "kind": "date" },
         { "label": "Location", "kind": "select", "choices": ["Italia", "Austria", "Altra destination"], "other": true },
-        { "label": "Come vi siete conosciuti", "kind": "textarea", "placeholder": "Raccontateci la vostra storia" },
         { "label": "Messaggio", "kind": "textarea", "required": true }
       ]
     },

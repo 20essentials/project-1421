@@ -23,7 +23,6 @@ const STATIC_PATHS = [
   "/il-mio-metodo",
   "/chi-sono",
   "/location",
-  "/investimento",
   "/awards",
   "/fine-art",
   "/blog",

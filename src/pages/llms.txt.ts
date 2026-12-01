@@ -66,7 +66,6 @@ export async function GET({ request }: { request: Request }): Promise<Response> 
     ["/il-mio-metodo", "Il mio metodo — i tre incontri preparatori"],
     ["/chi-sono", "Chi sono — biografia di Stefano Lunardi"],
     ["/location", "Location — dove lavoro (Austria e Italia)"],
-    ["/investimento", "Investimento — pacchetti e prezzi"],
     ["/awards", "Awards — premi e riconoscimenti"],
     ["/fine-art", "Fine art — opere d'arte fotografiche"],
     ["/blog", "Blog — storie e racconti di matrimoni"],

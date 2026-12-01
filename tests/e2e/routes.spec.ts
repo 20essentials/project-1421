@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const routes = ["/", "/portfolio", "/il-mio-metodo", "/chi-sono", "/location", "/investimento", "/blog", "/faq", "/contatti", "/recensioni", "/awards", "/fine-art", "/impressum", "/legal", "/legal/termini-e-condizioni", "/legal/privacy", "/legal/accessibilita", "/legal/avviso-legale"];
+const routes = ["/", "/portfolio", "/il-mio-metodo", "/chi-sono", "/location", "/blog", "/faq", "/contatti", "/recensioni", "/awards", "/fine-art", "/impressum", "/legal", "/legal/termini-e-condizioni", "/legal/privacy", "/legal/accessibilita", "/legal/avviso-legale"];
 const iconSvgUrl = "https://static.wixstatic.com/shapes/600582_b61128900f3b4f5da3e8d3fed66528e7.svg";
 const icon16Url = "https://static.wixstatic.com/media/600582_29f4c660cf23466faf7aa18243106a14~mv2.png";
 const icon32Url = "https://static.wixstatic.com/media/600582_afb9194190eb4a0d8ae4270bb4b1528a~mv2.png";

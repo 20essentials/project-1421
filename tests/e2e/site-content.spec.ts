@@ -41,10 +41,6 @@ test.describe("CMS Single Item pages", () => {
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: "Cos'è il Metodo Fusion" })).toBeVisible();
     await expect(page.getByText("Totale di dedizione")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Guarda l'investimento" })).toHaveAttribute(
-      "href",
-      "/it/investimento",
-    );
   });
 
   test("legal page aligns its column and renders CMS lists as bullets", async ({ page }) => {
