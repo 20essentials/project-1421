@@ -2,6 +2,8 @@
 // Shared renderer for the legal Single Item pages: header (eyebrow/title/intro/version)
 // + the document body from the CMS rich-text field + the fixed closing note.
 import type { SitePageContent } from "@/features/site-content/site-content-core";
+import { currentLocale } from "@/features/i18n/current-locale";
+import type { Locale } from "@/features/i18n/locale";
 import "@/features/site-content/site-content.css";
 
 interface Props {
@@ -9,6 +11,15 @@ interface Props {
 }
 
 const { content } = Astro.props;
+const locale = currentLocale(Astro.url, Astro.request.headers);
+
+// The fixed closing note — localized here; the CMS body above carries its own translations.
+const CLOSING_NOTE: Record<Locale, string> = {
+  it: "Per richieste, chiarimenti o esercizio dei propri diritti è possibile utilizzare le informazioni di contatto riportate nel footer del sito.",
+  es: "Para solicitudes, aclaraciones o ejercicio de tus derechos, puedes utilizar la información de contacto del pie de página del sitio.",
+  en: "For requests, clarifications or to exercise your rights, use the contact information in the site's footer.",
+  de: "Für Anfragen, Klarstellungen oder zur Ausübung deiner Rechte nutze die Kontaktinformationen im Footer der Website.",
+};
 ---
 
 <div class="mx-auto max-w-3xl px-6 pb-24 pt-16">
@@ -22,6 +33,6 @@ const { content } = Astro.props;
   </header>
   <section class="site-content-body py-14" set:html={content.bodyHtml} />
   <p class="text-sm leading-relaxed text-muted-foreground">
-    Per richieste, chiarimenti o esercizio dei propri diritti è possibile utilizzare le informazioni di contatto riportate nel footer del sito.
+    {CLOSING_NOTE[locale]}
   </p>
 </div>
