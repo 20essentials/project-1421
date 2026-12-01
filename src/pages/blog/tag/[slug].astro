@@ -6,6 +6,7 @@
 // fetched SERVER-SIDE with the tag filter and seeded together with the filter id. An unknown slug is
 // a real 404 (Wix's router answers 200 + empty feed; on a headless site that page does not exist).
 import SiteLayout from "@/app/layout.astro";
+import { tagLabel } from "@/features/blog/taxonomy-labels";
 import Feed from "@/features/blog/feed";
 import { currentLocale } from "@/features/i18n/current-locale";
 import { fetchPosts } from "@/features/blog/posts";
@@ -39,10 +40,10 @@ const labels = await getSiteChrome(Astro.request.headers);
 const label = (key: string, fallback: string) => labels[key] || fallback;
 ---
 
-<SiteLayout headFallback title={tag.label}>
+<SiteLayout headFallback title={tagLabel(tag.slug, tag.label, locale)}>
   <header class="mb-10 mt-12 px-6 text-center">
     <p class="eyebrow">{label("tagLabel", "Tema")}</p>
-    <h1 class="font-display mt-3 text-4xl font-medium sm:text-5xl">{tag.label}</h1>
+    <h1 class="font-display mt-3 text-4xl font-medium sm:text-5xl">{tagLabel(tag.slug, tag.label, locale)}</h1>
   </header>
 
   <div class="mx-auto max-w-7xl px-6 pb-24">

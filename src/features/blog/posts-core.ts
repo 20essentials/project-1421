@@ -175,9 +175,13 @@ export function formatCount(n: number | undefined, style: "compact" | "full" = "
   return new Intl.NumberFormat(locale, style === "compact" ? { notation: "compact", maximumFractionDigits: 1 } : {}).format(n);
 }
 
-/** "Aug 27, 2026 · 4 min read" — the card's and header's meta line; either half alone, "" when neither is known. */
-export function postMetaLine(post: Pick<PostSummary, "dateLabel" | "minutesToRead">): string {
-  return [post.dateLabel, post.minutesToRead > 0 ? `${post.minutesToRead} min read` : ""].filter(Boolean).join(" · ");
+/** "Aug 27, 2026 · 4 min read" — the card's and header's meta line; either half alone, "" when neither is known.
+ * `minRead` localizes the suffix (blogUi(locale).minRead); the default keeps the shipped string. */
+export function postMetaLine(
+  post: Pick<PostSummary, "dateLabel" | "minutesToRead">,
+  minRead = "min read",
+): string {
+  return [post.dateLabel, post.minutesToRead > 0 ? `${post.minutesToRead} ${minRead}` : ""].filter(Boolean).join(" · ");
 }
 
 // ---- SEO overrides (the dashboard's Advanced SEO panel, on posts and categories) --------------

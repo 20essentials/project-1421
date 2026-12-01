@@ -6,6 +6,7 @@
 import type { ComponentType, ReactNode } from "react";
 import { useBlogFeed } from "@/features/blog/use-blog-feed";
 import { formatCount, postMetaLine, postPath } from "@/features/blog/posts";
+import { blogUi, type BlogUiCopy } from "@/features/blog/blog-ui-copy";
 import type { BlogCategory, BlogTag, PostPage, PostSummary } from "@/features/blog/types";
 
 export interface LinkLikeProps {
@@ -25,15 +26,20 @@ export interface PostCardProps {
   post: PostSummary;
   postHref?: (slug: string) => string;
   LinkComponent?: ComponentType<LinkLikeProps>;
+  /** Localized UI strings (defaults to the Italian base copy). */
+  ui?: BlogUiCopy;
 }
 
+const countPart = (n: number, one: string, many: string) =>
+  `${formatCount(n)} ${n === 1 ? one : many}`;
+
 /** "By <author> · 1.2K views · 3 comments" — only the parts the post carries. */
-export function PostByline({ post }: { post: PostSummary }) {
+export function PostByline({ post, ui = blogUi() }: { post: PostSummary; ui?: BlogUiCopy }) {
   const parts = [
     post.authorName,
-    post.viewCount !== undefined ? `${formatCount(post.viewCount)} views` : "",
-    post.commentCount !== undefined ? `${formatCount(post.commentCount)} comments` : "",
-    post.likeCount !== undefined ? `${formatCount(post.likeCount)} likes` : "",
+    post.viewCount !== undefined ? countPart(post.viewCount, ui.viewsOne, ui.viewsMany) : "",
+    post.commentCount !== undefined ? countPart(post.commentCount, ui.commentsOne, ui.commentsMany) : "",
+    post.likeCount !== undefined ? countPart(post.likeCount, ui.likesOne, ui.likesMany) : "",
   ].filter(Boolean);
   if (!parts.length) return null;
   return (
@@ -44,7 +50,7 @@ export function PostByline({ post }: { post: PostSummary }) {
   );
 }
 
-export function PostCard({ post, postHref = postPath, LinkComponent = PlainLink }: PostCardProps) {
+export function PostCard({ post, postHref = postPath, LinkComponent = PlainLink, ui = blogUi() }: PostCardProps) {
   return (
     <LinkComponent href={postHref(post.slug)} className="group block no-underline">
       {post.coverUrl && (
@@ -60,9 +66,9 @@ export function PostCard({ post, postHref = postPath, LinkComponent = PlainLink 
       <h3 className="mt-3 text-base font-semibold leading-snug text-foreground">{post.title}</h3>
       {post.excerpt && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{post.excerpt}</p>}
       <p className="mt-2 text-xs text-muted-foreground">
-        <time dateTime={post.dateISO}>{postMetaLine(post)}</time>
+        <time dateTime={post.dateISO}>{postMetaLine(post, ui.minRead)}</time>
       </p>
-      <PostByline post={post} />
+      <PostByline post={post} ui={ui} />
     </LinkComponent>
   );
 }

@@ -1,5 +1,7 @@
 import { useBlogFeed } from "@/features/blog/use-blog-feed";
 import { categoryPath, formatCount, postMetaLine, postPath } from "@/features/blog/posts";
+import { blogUi } from "@/features/blog/blog-ui-copy";
+import { categoryLabel } from "@/features/blog/taxonomy-labels";
 import { DEFAULT_LOCALE, type Locale } from "@/features/i18n/locale";
 import { localizedHref } from "@/features/i18n/localized-path";
 import { imgAttrs } from "@/shared/media";
@@ -41,7 +43,7 @@ export default function Feed(props: {
                 activeCategoryId === c.id ? "border-foreground bg-foreground text-primary-foreground" : "border-border text-foreground hover:border-accent"
               }`}
             >
-              {c.label}
+              {categoryLabel(c.slug, c.label, locale)}
             </a>
           ))}
         </div>
@@ -81,9 +83,9 @@ export default function Feed(props: {
                 {p.title}
               </h2>
               {p.excerpt && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{p.excerpt}</p>}
-              {postMetaLine(p) && (
+              {postMetaLine(p, blogUi(locale).minRead) && (
                 <time dateTime={p.dateISO} className="eyebrow mt-3 block">
-                  {postMetaLine(p)}
+                  {postMetaLine(p, blogUi(locale).minRead)}
                 </time>
               )}
               {typeof p.viewCount === "number" && p.viewCount > 0 && (

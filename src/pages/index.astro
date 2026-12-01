@@ -5,6 +5,7 @@ import WeddingFilmSections from "@/features/home/wedding-film-sections.astro";
 import ArtisticParallax from "@/features/home/artistic-parallax.astro";
 import ReviewsBento from "@/features/reviews/reviews-bento.astro";
 import { fetchPosts, postMetaLine, postPath } from "@/features/blog/posts";
+import { blogUi } from "@/features/blog/blog-ui-copy";
 import { fetchFaq } from "@/features/faq/faq";
 import { getHomeContent } from "@/features/site-content/site-content";
 import { toHomeGridPhotos } from "@/features/site-content/site-content-core";
@@ -595,9 +596,9 @@ const alignFor = (i: number): "center" | "right" | "left" =>
                 <h3 class='font-display mt-4 break-words text-xl font-medium leading-snug text-foreground transition-colors group-hover:text-accent'>
                   {p.title}
                 </h3>
-                {postMetaLine(p) && (
+                {postMetaLine(p, blogUi(locale).minRead) && (
                   <time datetime={p.dateISO} class='eyebrow mt-2 block'>
-                    {postMetaLine(p)}
+                    {postMetaLine(p, blogUi(locale).minRead)}
                   </time>
                 )}
               </a>

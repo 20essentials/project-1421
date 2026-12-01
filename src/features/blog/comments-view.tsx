@@ -5,6 +5,7 @@
 // `post.commentingEnabled && post.referenceId` — in Astro as a `client:load` island.
 import { useState, type FormEvent } from "react";
 import { useComments } from "@/features/blog/use-comments";
+import { blogUi, type BlogUiCopy } from "@/features/blog/blog-ui-copy";
 import type { BlogComment } from "@/features/blog/types";
 
 export interface CommentsViewProps {
@@ -14,20 +15,24 @@ export interface CommentsViewProps {
   currentMemberId?: string | null;
   /** Where "sign in" points when the server refuses a guest's comment (omit to show text only). */
   signInHref?: string;
+  /** Localized UI strings (defaults to the Italian base copy). */
+  ui?: BlogUiCopy;
 }
 
 function CommentForm({
   onSubmit,
   disabled,
   placeholder,
-  submitLabel = "Post",
+  submitLabel,
   onCancel,
+  ui,
 }: {
   onSubmit: (text: string) => Promise<unknown>;
   disabled: boolean;
   placeholder: string;
   submitLabel?: string;
   onCancel?: () => void;
+  ui: BlogUiCopy;
 }) {
   const [text, setText] = useState("");
   const submit = async (e: FormEvent) => {
@@ -49,7 +54,7 @@ function CommentForm({
       <div className="flex justify-end gap-2">
         {onCancel && (
           <button type="button" onClick={onCancel} className="rounded-full px-4 py-2 text-sm text-muted-foreground hover:bg-secondary">
-            Cancel
+            {ui.cancel}
           </button>
         )}
         <button type="submit" disabled={disabled || !text.trim()} className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50">
@@ -60,8 +65,8 @@ function CommentForm({
   );
 }
 
-function CommentBody({ comment }: { comment: BlogComment }) {
-  if (comment.status === "DELETED") return <p className="text-sm italic text-muted-foreground">This comment was deleted.</p>;
+function CommentBody({ comment, ui }: { comment: BlogComment; ui: BlogUiCopy }) {
+  if (comment.status === "DELETED") return <p className="text-sm italic text-muted-foreground">{ui.commentDeleted}</p>;
   return (
     <div className="text-sm">
       {/* Plain text, one <p> per line — never the Ricos viewer here: this island is client:load (SSR'd), and the
@@ -73,19 +78,19 @@ function CommentBody({ comment }: { comment: BlogComment }) {
   );
 }
 
-function CommentHeader({ comment }: { comment: BlogComment }) {
+function CommentHeader({ comment, ui }: { comment: BlogComment; ui: BlogUiCopy }) {
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
       {comment.authorAvatarUrl && <img src={comment.authorAvatarUrl} alt="" width={24} height={24} className="h-6 w-6 rounded-full object-cover" />}
       {comment.authorName && <span className="font-medium text-foreground">{comment.authorName}</span>}
-      {comment.parentAuthorName && <span>replying to {comment.parentAuthorName}</span>}
+      {comment.parentAuthorName && <span>{ui.replyingTo} {comment.parentAuthorName}</span>}
       {comment.dateLabel && <time dateTime={comment.dateISO}>{comment.dateLabel}</time>}
-      {comment.status === "PENDING" && <span className="rounded bg-secondary px-1.5 py-0.5">Awaiting approval</span>}
+      {comment.status === "PENDING" && <span className="rounded bg-secondary px-1.5 py-0.5">{ui.awaitingApproval}</span>}
     </div>
   );
 }
 
-export default function CommentsView({ referenceId, currentMemberId, signInHref }: CommentsViewProps) {
+export default function CommentsView({ referenceId, currentMemberId, signInHref, ui = blogUi() }: CommentsViewProps) {
   const { comments, replies, hasMore, loadingMore, saving, needsSignIn, sort, error, loadMore, loadReplies, setSort, create, remove } =
     useComments({ referenceId, currentMemberId });
   const [replyTo, setReplyTo] = useState<{ parentId: string; topLevelId: string } | null>(null);
@@ -94,28 +99,28 @@ export default function CommentsView({ referenceId, currentMemberId, signInHref 
     <p className="rounded-lg border border-border bg-secondary p-3 text-sm" role="status">
       {signInHref ? (
         <>
-          <a href={signInHref} className="font-medium underline">Sign in</a> to comment on this post.
+          <a href={signInHref} className="font-medium underline">{ui.signInLink}</a> {ui.signInToComment}
         </>
       ) : (
-        "Sign in to comment on this post."
+        `${ui.signInLink} ${ui.signInToComment}`
       )}
     </p>
   );
 
   return (
-    <section aria-label="Comments" className="space-y-6">
+    <section aria-label={ui.commentsHeading} className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Comments</h2>
+        <h2 className="text-lg font-semibold">{ui.commentsHeading}</h2>
         <label className="text-xs text-muted-foreground">
-          Sort{" "}
+          {ui.sortLabel}{" "}
           <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="rounded border border-border bg-background px-2 py-1 text-xs">
-            <option value="NEWEST_FIRST">Newest first</option>
-            <option value="OLDEST_FIRST">Oldest first</option>
+            <option value="NEWEST_FIRST">{ui.newestFirst}</option>
+            <option value="OLDEST_FIRST">{ui.oldestFirst}</option>
           </select>
         </label>
       </div>
 
-      <CommentForm onSubmit={(t) => create(t)} disabled={saving} placeholder="Write a comment…" />
+      <CommentForm onSubmit={(t) => create(t)} disabled={saving} placeholder={ui.writeComment} ui={ui} />
       {signIn}
       {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
 
@@ -125,7 +130,7 @@ export default function CommentsView({ referenceId, currentMemberId, signInHref 
           <div className="h-12 animate-pulse rounded bg-secondary" />
         </div>
       ) : comments.length === 0 ? (
-        !error && <p className="text-sm text-muted-foreground">Be the first to comment.</p>
+        !error && <p className="text-sm text-muted-foreground">{ui.beFirst}</p>
       ) : (
         <ul className="space-y-6">
           {comments.map((c) => {
@@ -134,17 +139,17 @@ export default function CommentsView({ referenceId, currentMemberId, signInHref 
             const remaining = Math.max(0, c.replyCount - loaded.length);
             return (
               <li key={c.id} className="space-y-3">
-                <CommentHeader comment={c} />
-                <CommentBody comment={c} />
+                <CommentHeader comment={c} ui={ui} />
+                <CommentBody comment={c} ui={ui} />
                 <div className="flex gap-3 text-xs">
                   {c.status !== "DELETED" && (
                     <button type="button" onClick={() => setReplyTo({ parentId: c.id, topLevelId: c.id })} className="text-muted-foreground hover:text-foreground">
-                      Reply
+                      {ui.reply}
                     </button>
                   )}
                   {c.isOwn && (
                     <button type="button" onClick={() => remove(c.id)} disabled={saving} className="text-muted-foreground hover:text-destructive disabled:opacity-50">
-                      Delete
+                      {ui.delete}
                     </button>
                   )}
                 </div>
@@ -152,17 +157,17 @@ export default function CommentsView({ referenceId, currentMemberId, signInHref 
                   <ul className="ml-6 space-y-4 border-l border-border pl-4">
                     {loaded.map((r) => (
                       <li key={r.id} className="space-y-2">
-                        <CommentHeader comment={r} />
-                        <CommentBody comment={r} />
+                        <CommentHeader comment={r} ui={ui} />
+                        <CommentBody comment={r} ui={ui} />
                         <div className="flex gap-3 text-xs">
                           {r.status !== "DELETED" && (
                             <button type="button" onClick={() => setReplyTo({ parentId: r.id, topLevelId: c.id })} className="text-muted-foreground hover:text-foreground">
-                              Reply
+                              {ui.reply}
                             </button>
                           )}
                           {r.isOwn && (
                             <button type="button" onClick={() => remove(r.id)} disabled={saving} className="text-muted-foreground hover:text-destructive disabled:opacity-50">
-                              Delete
+                              {ui.delete}
                             </button>
                           )}
                         </div>
@@ -177,9 +182,10 @@ export default function CommentsView({ referenceId, currentMemberId, signInHref 
                             return created;
                           }}
                           disabled={saving}
-                          placeholder="Write a reply…"
-                          submitLabel="Reply"
+                          placeholder={ui.writeReply}
+                          submitLabel={ui.reply}
                           onCancel={() => setReplyTo(null)}
+                          ui={ui}
                         />
                       </li>
                     )}
@@ -187,7 +193,11 @@ export default function CommentsView({ referenceId, currentMemberId, signInHref 
                 )}
                 {(remaining > 0 || thread?.nextCursor) && (
                   <button type="button" onClick={() => loadReplies(c.id)} disabled={thread?.loading} className="ml-6 text-xs text-muted-foreground hover:text-foreground disabled:opacity-50">
-                    {thread?.loading ? "Loading…" : remaining > 0 ? `Show ${remaining} ${remaining === 1 ? "reply" : "replies"}` : "Show more replies"}
+                    {thread?.loading
+                      ? ui.loading
+                      : remaining > 0
+                        ? (remaining === 1 ? ui.showReplyOne : ui.showReplyMany).replace("{n}", String(remaining))
+                        : ui.showMoreReplies}
                   </button>
                 )}
               </li>
@@ -199,7 +209,7 @@ export default function CommentsView({ referenceId, currentMemberId, signInHref 
       {hasMore && (
         <div className="text-center">
           <button type="button" onClick={loadMore} disabled={loadingMore} className="rounded-full border border-border px-6 py-2.5 text-sm font-medium hover:bg-secondary disabled:opacity-50">
-            {loadingMore ? "Loading…" : "Load more comments"}
+            {loadingMore ? ui.loading : ui.loadMoreComments}
           </button>
         </div>
       )}

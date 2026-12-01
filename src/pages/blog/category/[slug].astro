@@ -12,6 +12,7 @@ import Feed from "@/features/blog/feed";
 import { currentLocale } from "@/features/i18n/current-locale";
 import { fetchPosts } from "@/features/blog/posts";
 import { fetchBlogCategories, fetchBlogTags, fetchCategoryBySlug } from "@/features/blog/taxonomy";
+import { categoryLabel } from "@/features/blog/taxonomy-labels";
 import { getSiteChrome } from "@/features/site-chrome/site-chrome";
 import type { BlogCategory, BlogTag, PostPage } from "@/features/blog/types";
 import { WIX_APPS } from "@wix/essentials";
@@ -70,7 +71,7 @@ const locale = currentLocale(Astro.url, Astro.request.headers);
 
 // One source of head tags: the SEO service when it resolved; else the category's own SEO title
 // (the dashboard's title tag) → its label, and its description.
-const head = seoTagsServiceConfig ? {} : { title: category.title || category.label, description: category.description || undefined };
+const head = seoTagsServiceConfig ? {} : { title: category.title || categoryLabel(category.slug, category.label, locale), description: category.description || undefined };
 const labels = await getSiteChrome(Astro.request.headers);
 const label = (key: string, fallback: string) => labels[key] || fallback;
 ---
@@ -80,7 +81,7 @@ const label = (key: string, fallback: string) => labels[key] || fallback;
 
   <header class="mb-10 mt-12 px-6 text-center">
     <p class="eyebrow">{label("categoryLabel", "Categoria")}</p>
-    <h1 class="font-display mt-3 text-4xl font-medium sm:text-5xl">{category.label}</h1>
+    <h1 class="font-display mt-3 text-4xl font-medium sm:text-5xl">{categoryLabel(category.slug, category.label, locale)}</h1>
     {category.description && <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">{category.description}</p>}
   </header>
 
