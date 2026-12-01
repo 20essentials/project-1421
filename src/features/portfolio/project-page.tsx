@@ -1,5 +1,5 @@
 import { useProjectDetail } from "@/features/portfolio/use-project-detail";
-import { GalleryLink, GalleryMedia } from "@/features/portfolio/gallery-media";
+import PortfolioGallery from "@/features/portfolio/portfolio-gallery";
 import { imgFitAttrs } from "@/shared/media";
 import type { GalleryItem, ProjectDetail } from "@/features/portfolio/types";
 
@@ -59,14 +59,8 @@ export default function ProjectPage(props: {
       )}
 
       {items !== null && items.length > 0 && (
-        <div className="mt-10 flex flex-col gap-4 sm:gap-6">
-          {items.map((i) => (
-            <figure key={i.id} className="m-0 flex w-full justify-center bg-secondary">
-              <GalleryLink item={i}>
-                <GalleryMedia item={i} className="block h-auto max-h-[80vh] w-auto max-w-full" />
-              </GalleryLink>
-            </figure>
-          ))}
+        <div className="mx-auto max-w-7xl px-6">
+          <PortfolioGallery items={items} labels={props.labels} />
         </div>
       )}
     </article>

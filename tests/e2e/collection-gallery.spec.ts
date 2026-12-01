@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const URL = "/it/portfolio/foto-artistiche-non-matrimoni";
+const URL = "/it/portfolio/autentiche-e-naturali";
 
 test("la colección muestra la galería directamente, sin nivel de proyecto", async ({ page }) => {
   const problems: string[] = [];
@@ -10,7 +10,7 @@ test("la colección muestra la galería directamente, sin nivel de proyecto", as
   });
 
   await page.goto(URL, { waitUntil: "networkidle" });
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Foto artistiche non matrimoni");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Autentiche e naturali");
 
   const figures = page.locator("main figure");
   await expect(figures.first()).toBeVisible();

@@ -2,13 +2,13 @@
 import SiteLayout from "@/app/layout.astro";
 import Gallery from "@/features/portfolio/gallery";
 import { currentLocale } from "@/features/i18n/current-locale";
-import { fetchCollections } from "@/features/portfolio/portfolio";
+import { fetchProjects } from "@/features/portfolio/portfolio";
 import { getSiteChrome } from "@/features/site-chrome/site-chrome";
-import type { CollectionSummary } from "@/features/portfolio/types";
+import type { ProjectSummary } from "@/features/portfolio/types";
 
-let collections: CollectionSummary[] = [];
+let projects: ProjectSummary[] = [];
 try {
-  collections = await fetchCollections({ headers: Astro.request.headers });
+  projects = await fetchProjects({ headers: Astro.request.headers });
 } catch {
 }
 const labels = await getSiteChrome(Astro.request.headers);
@@ -23,6 +23,6 @@ const label = (key: string, fallback: string) => labels[key] || fallback;
     <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">{label("portfolioIntro", "Ogni scatto è un quadro d'arte: candid autentici, ritratti editoriali e aeree che raccontano la vostra storia.")}</p>
   </header>
   <div id="galleria" class="mx-auto max-w-7xl px-6 pt-12 pb-12">
-    <Gallery client:load initialCollections={collections} locale={locale} labels={labels} />
+    <Gallery projects={projects} locale={locale} labels={labels} />
   </div>
 </SiteLayout>
