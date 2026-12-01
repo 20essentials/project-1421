@@ -52,6 +52,7 @@ jobs:
           fi
           npx @wix/cli login --api-key "$WIX_API_KEY"
       - name: Pull Wix env vars
+        continue-on-error: true
         run: npx @wix/cli env pull
       - name: Wix build
         run: npm run build
