@@ -480,3 +480,33 @@ all social tags now contain zero accented Latin characters or U+FFFD.
 have accented SEO copy (`portfolio`, `faq`, `chi-sono`, `il-mio-metodo`, legal
 pages). Rewrite those too if they are shared in chat previews; do not assume
 Wix will preserve accented characters in dashboard SEO fields.
+
+## 13. CI release build fails on missing `WIX_CLIENT_ID` when `wix env pull` cannot authenticate
+
+**Status:** open (2026-12-01) — the release job never reaches `wix release`.
+
+**Symptom.** The GitHub Actions `release` job fails at `npm run build` with
+`[@wix/astro] Missing environment variable WIX_CLIENT_ID` /
+`WIX_CLIENT_ID not found in loaded environment variables`, thrown from the
+`@wix/astro` `astro:config:setup` hook
+(`node_modules/@wix/astro/build/integration/index.mjs`).
+
+**Evidence.** The `Pull Wix env vars` step (`npx @wix/cli env pull`) runs just
+before the build and has `continue-on-error: true` (2026-12-01,
+`ci(release): allow wix env pull permission failure`), so a permission failure
+passes silently. The `@wix/astro` integration then aborts the build because no
+`WIX_CLIENT_ID` is present. The `verify` job never hits this: it hardcodes
+`WIX_CLIENT_ID: ci-placeholder`, which is enough because `check`/`test` do not
+reach Wix. Locally the value lives in the ignored `.env.local`, written by
+`wix env pull`; it is a public OAuth client UUID, not a secret.
+
+**Fix.** Not applied yet. Either authenticate `wix env pull` with an API key
+that carries the env/headless scope (then drop `continue-on-error`), or hand the
+release build the values directly as GitHub repo variables/secrets
+(`WIX_CLIENT_ID`, `WIX_CLIENT_INSTANCE_ID`, `WIX_CLIENT_PUBLIC_KEY`) so the
+build does not depend on the pull.
+
+**Residual risk / what to watch.** `WIX_CLIENT_ID` is a public OAuth client id
+(UUID); the instance id and public key are also non-secret, so repo *variables*
+are appropriate. Never commit `.env.local`. If the pull starts succeeding,
+remove any hardcoded copies to keep one source of truth.
