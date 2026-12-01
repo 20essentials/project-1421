@@ -3,6 +3,7 @@
 stefano-lunardi-assets/
 
 # build output
+.env.previous
 dist/
 
 # generated types
