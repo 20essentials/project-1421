@@ -2,12 +2,27 @@
 import SiteLayout from "@/app/layout.astro";
 import { getSitePageContent } from "@/features/site-content/site-content";
 import { currentLocale } from "@/features/i18n/current-locale";
+import type { Locale } from "@/features/i18n/locale";
 import { localizedHref } from "@/features/i18n/localized-path";
 import "@/features/site-content/site-content.css";
 
 const content = await getSitePageContent("location", Astro.request.headers);
 const locale = currentLocale(Astro.url, Astro.request.headers);
 const contattiHref = localizedHref(locale, "/contatti");
+
+// The closing CTA block — localized here; the CMS body above carries its own translations.
+const NOT_LISTED: Record<Locale, string> = {
+  it: "La vostra location non è in lista? Scrivetemi",
+  es: "¿Tu location no está en la lista? Escríbeme",
+  en: "Is your venue not on the list? Write to me",
+  de: "Ist eure Location nicht in der Liste? Schreibt mir",
+};
+const WRITE_CTA: Record<Locale, string> = {
+  it: "Scrivetemi",
+  es: "Escríbeme",
+  en: "Write to me",
+  de: "Schreibt mir",
+};
 ---
 
 <SiteLayout title={content.title} description={content.intro}>
@@ -20,7 +35,7 @@ const contattiHref = localizedHref(locale, "/contatti");
   <section class="site-content-body mx-auto max-w-3xl px-6 py-14" set:html={content.bodyHtml} />
 
   <div class="mx-auto max-w-3xl px-6 pb-24 text-center">
-    <p class="font-display text-2xl italic">La vostra location non è in lista? Scrivetemi</p>
-    <a href={contattiHref} class="mt-6 inline-block rounded-control border border-foreground bg-foreground px-8 py-3 text-sm font-medium text-primary-foreground no-underline transition-colors hover:border-accent hover:bg-accent">Scrivetemi</a>
+    <p class="font-display text-2xl italic">{NOT_LISTED[locale]}</p>
+    <a href={contattiHref} class="mt-6 inline-block rounded-control border border-foreground bg-foreground px-8 py-3 text-sm font-medium text-primary-foreground no-underline transition-colors hover:border-accent hover:bg-accent">{WRITE_CTA[locale]}</a>
   </div>
 </SiteLayout>
