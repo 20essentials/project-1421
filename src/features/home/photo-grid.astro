@@ -97,10 +97,8 @@ const sizes = "(max-width: 900px) 45vw, 24vw";
     break-inside: avoid;
     overflow: hidden;
     border-radius: 2px;
-    border: 1px solid rgb(255 255 255 / 0.08);
     background-color: var(--color-secondary);
     cursor: zoom-in;
-    transition: border-color 0.4s ease;
   }
 
   .bento-tile:focus-visible {
@@ -115,10 +113,6 @@ const sizes = "(max-width: 900px) 45vw, 24vw";
     transition: transform 0.7s var(--ease-fluid);
   }
 
-  .bento-tile:hover {
-    border-color: rgb(255 255 255 / 0.24);
-  }
-
   .bento-tile:hover :global(img) {
     transform: scale(1.05);
   }
@@ -130,7 +124,6 @@ const sizes = "(max-width: 900px) 45vw, 24vw";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bento-tile,
     .bento-tile :global(img) {
       transition: none;
     }

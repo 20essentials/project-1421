@@ -15,6 +15,10 @@ async function openFirstTile(page: import("@playwright/test").Page) {
 test("la grid es masonry y cada foto conserva su proporción natural", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".bento-tile")).toHaveCount(16);
+  const tile = page.locator(".bento-tile").first();
+  expect(await tile.evaluate((el) => getComputedStyle(el).borderWidth)).toBe("0px");
+  await tile.hover();
+  expect(await tile.evaluate((el) => getComputedStyle(el).borderWidth)).toBe("0px");
   expect(await page.locator(".bento-grid").evaluate((el) => getComputedStyle(el).columnCount)).toBe("4");
   await page.locator(".bento-grid").scrollIntoViewIfNeeded();
 
