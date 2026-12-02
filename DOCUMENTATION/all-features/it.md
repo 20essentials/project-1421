@@ -50,7 +50,6 @@ stefanolunardi-photographer
 │   ├── Hero full-bleed + CTAs → src/pages/index.astro
 │   ├── Manifesto editoriale → src/pages/index.astro
 │   ├── Griglia editoriale di foto → src/features/home/photo-grid.astro
-│   ├── Scroll-world (sticky/wipe/parallax) → src/features/home/scroll-world.ts
 │   ├── Collezioni + tipologie di scatto → src/pages/index.astro
 │   ├── Foto + video (Metodo Fusion) → src/pages/index.astro
 │   ├── Ultimi articoli → src/pages/index.astro
@@ -133,7 +132,7 @@ stefanolunardi-photographer
 │   ├── Webmanifest → public/site.webmanifest
 │   ├── Loghi → public/logo.png, public/logo_QEP-copy-1.webp
 │   ├── Token e stili → src/styles/global.css, DESIGN.md
-│   ├── Motion con prefers-reduced-motion → src/features/home/scroll-world.ts
+│   ├── Motion con prefers-reduced-motion → src/shared/smooth-scroll.ts
 │   └── Accessibilità → skip link, aria-current, aria-expanded, focus/scroll lock, role="region"
 │
 ├── Qualità e verifica

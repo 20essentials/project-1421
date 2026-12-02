@@ -61,8 +61,8 @@ Reglas de color: no introducir colores nuevos; usar grises con un toque frío
 - **Contenedor estándar para islas y grids**: `mx-auto max-w-7xl px-6` (grids
   de tarjetas: portfolio, blog) o `mx-auto max-w-3xl px-6` (texto largo).
   Ningún texto o caption toca el borde del viewport.
-- Excepciones full-bleed intencionales: hero de home (`data-bleed`), escenas
-  scroll-world (`sw-*`), y la galería de imágenes de un proyecto
+- Excepciones full-bleed intencionales: hero de home (`data-bleed`, clases
+  `sw-*`), y la galería de imágenes de un proyecto
   (`project-page.tsx` — solo el header lleva `max-w-3xl px-6`).
 - Contenido: `max-w-7xl` (grids), `max-w-3xl` (texto largo), `px-6` lateral.
 - Separador estándar entre secciones: `border-b border-border` +

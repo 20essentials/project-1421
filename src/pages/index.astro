@@ -33,9 +33,7 @@ try {
 const heroContent = await getHomeContent(Astro.request.headers);
 const gridPhotos = toHomeGridPhotos(heroContent);
 
-// Slide aspect ratios (height/width) — layout facts; the CMS supplies the images themselves.
-const HERO_RATIO = 1536 / 2752;
-const ART_GALLERY_RATIO = 3024 / 4032;
+// Slide aspect ratio (height/width) — layout fact; the CMS supplies the image itself.
 const VEIL_RATIO = 3425 / 4961;
 const CURRICULUM_PDF_URL =
   "https://b24dc2d0-f24b-4d97-b733-550f7c321876.usrfiles.com/ugd/600582_87e7a91d884146588e5c7172eae587be.pdf";
@@ -75,58 +73,18 @@ const homeAwardLogos = [
 ];
 
 interface ScrollScene {
-  key: string;
   imageUrl: string;
   ratio: number;
   alt: string;
-  secondaryImageUrl?: string;
-  secondaryAlt?: string;
   eyebrow?: string;
   title?: string;
   description?: string;
   href?: string;
   cta?: string;
-  secondaryHref?: string;
-  secondaryCta?: string;
-  solid?: boolean;
-  heading?: "h1" | "h2";
 }
 
-// Three full-viewport scenes: the hero (two images), an art-gallery photograph
-// (Stefano is also an art photographer), and a fine-art wedding photograph.
-const heroScene: ScrollScene = {
-  key: "hero",
-  imageUrl: heroContent.heroImage,
-  ratio: HERO_RATIO,
-  alt: copy.imageAlts.hero,
-  secondaryImageUrl: heroContent.heroImage2,
-  secondaryAlt: copy.imageAlts.heroSecondary,
-  eyebrow: heroContent.eyebrow,
-  title: heroContent.title,
-  description: heroContent.intro,
-  href: href("/contatti"),
-  cta: heroContent.heroCta,
-  secondaryHref: href("/portfolio"),
-  secondaryCta: heroContent.heroCta2,
-  solid: true,
-  heading: "h1",
-};
-
-const artScene: ScrollScene = {
-  key: "art-gallery",
-  imageUrl: heroContent.slide2Image,
-  ratio: ART_GALLERY_RATIO,
-  alt: copy.imageAlts.art,
-  eyebrow: heroContent.slide2Eyebrow,
-  title: heroContent.slide2Title,
-  description: heroContent.slide2Intro,
-  href: href("/fine-art"),
-  cta: heroContent.slide2Cta,
-  heading: "h2",
-};
-
+// One full-viewport fine-art wedding scene — the only hero on the homepage.
 const veilScene: ScrollScene = {
-  key: "fine-art-wedding",
   imageUrl: heroContent.slide3Image,
   ratio: VEIL_RATIO,
   alt: copy.imageAlts.veil,
@@ -135,61 +93,39 @@ const veilScene: ScrollScene = {
   description: heroContent.slide3Intro,
   href: href("/portfolio"),
   cta: heroContent.slide3Cta,
-  heading: "h2",
 };
 
-const scenes: ScrollScene[] = [heroScene, artScene, veilScene];
-
-const alignFor = (i: number): "center" | "right" | "left" =>
-  i === 0 ? "center" : i % 2 === 1 ? "right" : "left";
+const scenes: ScrollScene[] = [veilScene];
 ---
 
 <SiteLayout title={heroContent.title} description={heroContent.intro}>
-  <section data-scroll-world data-bleed class='sw-root'>
+  <section data-bleed class='sw-root'>
     <div class='sw-viewport'>
       {
-        scenes.map((s, i) => (
+        scenes.map((s) => (
           <div class='sw-scene'>
-            <div class='sw-still' class:list={{ "sw-still--split": !!s.secondaryImageUrl }}>
+            <div class='sw-still'>
               <img
                 src={imgSrc(s.imageUrl, 1280, Math.round(1280 * s.ratio))}
                 srcset={imgSrcSet(s.imageUrl, [640, 960, 1280, 1600, 2000, 2560], s.ratio)}
-                sizes={s.secondaryImageUrl ? "50vw" : "100vw"}
-                loading={i === 0 ? "eager" : "lazy"}
-                fetchpriority={i === 0 ? "high" : undefined}
+                sizes='100vw'
+                loading='eager'
+                fetchpriority='high'
                 decoding='async'
                 alt={s.alt}
                 width={1600}
                 height={Math.round(1600 * s.ratio)}
                 class='sw-still__img'
               />
-              {s.secondaryImageUrl && (
-                <img
-                  src={s.secondaryImageUrl}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  fetchpriority={i === 0 ? "high" : undefined}
-                  decoding='async'
-                  alt={s.secondaryAlt ?? s.alt}
-                  width={1600}
-                  height={Math.round(1600 * s.ratio)}
-                  class='sw-still__img'
-                />
-              )}
             </div>
             {s.title && (
               <>
-                <div class='sw-scrim' data-align={alignFor(i)} />
-                <div class='sw-copy' data-align={alignFor(i)}>
+                <div class='sw-scrim' data-align='left' />
+                <div class='sw-copy' data-align='left'>
                   {s.eyebrow && <p class='eyebrow'>{s.eyebrow}</p>}
-                  {s.heading === "h1" ? (
-                    <h1 class='font-display mt-3 max-w-3xl break-words text-4xl font-medium leading-tight text-primary-foreground sm:text-5xl md:text-6xl'>
-                      {s.title}
-                    </h1>
-                  ) : (
-                    <h2 class='font-display mt-3 max-w-2xl break-words text-4xl font-medium text-primary-foreground sm:text-5xl'>
-                      {s.title}
-                    </h2>
-                  )}
+                  <h1 class='font-display mt-3 max-w-2xl break-words text-4xl font-medium text-primary-foreground sm:text-5xl'>
+                    {s.title}
+                  </h1>
                   {s.description && (
                     <p class='mt-4 max-w-xl text-sm leading-relaxed text-primary-foreground/85 sm:text-base'>
                       {s.description}
@@ -199,23 +135,10 @@ const alignFor = (i: number): "center" | "right" | "left" =>
                     <div class='sw-ctas mt-6 flex flex-col gap-3 sm:flex-row'>
                       <a
                         href={s.href}
-                        class:list={[
-                          "rounded-control px-8 py-3 text-sm font-medium no-underline transition-colors",
-                          s.solid
-                            ? "bg-primary-foreground text-foreground hover:bg-accent hover:text-accent-foreground"
-                            : "border border-primary-foreground/60 text-primary-foreground hover:border-primary-foreground hover:bg-primary-foreground/10",
-                        ]}
+                        class='rounded-control border border-primary-foreground/60 px-8 py-3 text-sm font-medium text-primary-foreground no-underline transition-colors hover:border-primary-foreground hover:bg-primary-foreground/10'
                       >
                         {s.cta}
                       </a>
-                      {s.secondaryHref && (
-                        <a
-                          href={s.secondaryHref}
-                          class='rounded-control border border-primary-foreground/60 px-8 py-3 text-sm font-medium text-primary-foreground no-underline transition-colors hover:border-primary-foreground hover:bg-primary-foreground/10'
-                        >
-                          {s.secondaryCta}
-                        </a>
-                      )}
                     </div>
                   )}
                 </div>
@@ -603,17 +526,12 @@ const alignFor = (i: number): "center" | "right" | "left" =>
 </SiteLayout>
 
 <script>
-  import { mountScrollWorld } from "@/features/home/scroll-world";
-  mountScrollWorld();
-</script>
-
-<script>
   import { mountStatsCounter } from "@/features/home/stats-counter";
   mountStatsCounter();
 </script>
 
 <style>
-  /* Sin JS o con reduced-motion: escenas apiladas en flujo, una por viewport.
+  /* Un único hero de viewport completo, sin scroll ni animación.
      svh (no dvh): altura estable, no se repinta a mitad del gesto cuando la
      barra de URL se esconde y la escena no "aparece recortada". */
   .sw-scene {
@@ -633,29 +551,6 @@ const alignFor = (i: number): "center" | "right" | "left" =>
     object-fit: cover;
     object-position: center;
   }
-  .sw-still--split {
-    display: flex;
-  }
-  .sw-still--split .sw-still__img {
-    flex: none;
-    width: 50%;
-    transform-origin: right center;
-  }
-  .sw-still--split .sw-still__img + .sw-still__img {
-    transform-origin: left center;
-    border-left: 1px solid rgb(255 255 255 / 0.3);
-  }
-  @media (max-width: 767px) {
-    .sw-still--split .sw-still__img:first-child {
-      display: none;
-    }
-    .sw-still--split .sw-still__img {
-      width: 100%;
-    }
-    .sw-still--split .sw-still__img + .sw-still__img {
-      border-left: none;
-    }
-  }
   .sw-scrim {
     position: absolute;
     inset: 0;
@@ -663,7 +558,6 @@ const alignFor = (i: number): "center" | "right" | "left" =>
   }
   /* La máscara sigue al texto: esquina oscura y transparente hacia el lado opuesto. */
   @media (max-width: 767px) {
-    .sw-scrim[data-align="right"],
     .sw-scrim[data-align="left"] {
       background: linear-gradient(
         to top right,
@@ -682,14 +576,6 @@ const alignFor = (i: number): "center" | "right" | "left" =>
         transparent 72%
       );
     }
-    .sw-scrim[data-align="right"] {
-      background: linear-gradient(
-        to top left,
-        rgb(0 0 0 / 0.85) 0%,
-        rgb(0 0 0 / 0.45) 38%,
-        transparent 72%
-      );
-    }
   }
   .sw-copy {
     position: absolute;
@@ -699,11 +585,7 @@ const alignFor = (i: number): "center" | "right" | "left" =>
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    /* El copy queda anclado al fondo VISIBLE, no al del stage: cuando la
-       barra de URL está visible el stage (100lvh) tiene (lvh - svh) px por
-       debajo del pliegue, y la diferencia se suma al padding. Unidades
-       estables: el valor no cambia a mitad del gesto. En desktop vale 0. */
-    padding: 0 1.5rem calc(4.5rem + (100lvh - 100svh));
+    padding: 0 1.5rem 4.5rem;
     text-align: center;
     pointer-events: none;
   }
@@ -713,29 +595,19 @@ const alignFor = (i: number): "center" | "right" | "left" =>
   .sw-ctas {
     align-items: center;
   }
-  /* Sides en móvil: el hero queda centrado, las demás escenas a la izquierda. */
+  /* El hero alinea el texto a la izquierda en todos los anchos. */
   @media (max-width: 767px) {
-    .sw-copy[data-align="right"],
     .sw-copy[data-align="left"] {
       align-items: flex-start;
       text-align: left;
     }
-    .sw-copy[data-align="right"] .sw-ctas,
     .sw-copy[data-align="left"] .sw-ctas {
       align-items: flex-start;
     }
   }
-  /* Centro, derecha, izquierda, derecha, izquierda. */
   @media (min-width: 768px) {
     .sw-copy {
       padding-inline: clamp(2rem, 6vw, 6rem);
-    }
-    .sw-copy[data-align="right"] {
-      align-items: flex-end;
-      text-align: right;
-    }
-    .sw-copy[data-align="right"] .sw-ctas {
-      align-items: flex-end;
     }
     .sw-copy[data-align="left"] {
       align-items: flex-start;
@@ -747,29 +619,6 @@ const alignFor = (i: number): "center" | "right" | "left" =>
   }
   .sw-copy a {
     pointer-events: auto;
-  }
-
-  /* Con JS: escenas absolutas en un viewport sticky. El alto del sticky es
-     100lvh (unidad estable, la más grande): nunca cambia a mitad del gesto,
-     así que la escena está completa desde el primer frame — dvh (y el px que
-     fijaba el JS con window.innerHeight) se repinta tarde en Chrome/WebKit
-     cuando la barra de URL colapsa y la escena quedaba un instante más
-     corta que la pantalla (banda en blanco abajo). */
-  .sw-root[data-ready] .sw-viewport {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100lvh;
-    overflow: hidden;
-  }
-  .sw-root[data-ready] .sw-scene {
-    position: absolute;
-    inset: 0;
-    height: auto;
-    will-change: clip-path;
-  }
-  .sw-root[data-ready] .sw-still__img {
-    will-change: transform;
   }
 
   /* "Fotografia artistica": dos tarjetas oscuras de galería sobre fondo claro,
