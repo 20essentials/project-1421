@@ -46,6 +46,7 @@ test("el portfolio de la landing nunca revela la foto anterior ni una imagen sin
     }
   });
 
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/landing-page", { waitUntil: "domcontentloaded" });
   await page.locator("[data-sl-consent] [data-consent-reject]").click({ timeout: 3000 }).catch(() => {});
 
