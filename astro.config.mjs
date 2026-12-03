@@ -17,6 +17,22 @@ const BUILD_ID = new Date()
   .replace(/[-:TZ.]/g, "")
   .slice(0, 14);
 
+// <img-auto-parallax> can run depth inference on device, and Vite then emits its
+// ONNX Runtime assets (~48 MB of .onnx models and ort-wasm). Every hero here ships
+// a precomputed src-depth, so the runtime never requests them. Drop them from the
+// build output; if a hero without src-depth is ever added, revisit this plugin.
+const dropUnusedDepthModelAssets = () => ({
+  name: "drop-unused-depth-model-assets",
+  apply: "build",
+  generateBundle(_, bundle) {
+    for (const fileName of Object.keys(bundle)) {
+      if (fileName.endsWith(".onnx") || /\/ort-wasm-[^/]*\.wasm$/.test(fileName)) {
+        delete bundle[fileName];
+      }
+    }
+  },
+});
+
 const fontsource = (name, cssVariable, weights, fallback) => ({
   provider: fontProviders.fontsource(),
   name,
@@ -35,7 +51,7 @@ const fonts = [
 // https://astro.build/config
 export default defineConfig({
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), dropUnusedDepthModelAssets()],
     define: { "import.meta.env.BUILD_ID": JSON.stringify(BUILD_ID) },
   },
   integrations: [wix({ essentials: true }), wixPages(), react()],

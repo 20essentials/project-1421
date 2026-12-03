@@ -1,0 +1,379 @@
+---
+// Landing "sposi" floating menu — the site's floating pill, rebuilt with anchor links
+// only: every link scrolls to a section of THIS page (the menu never leaves the page).
+// Same a11y contract as the site header: skip link, aria-current scrollspy, mobile
+// overlay with inert handling and Escape to close.
+import { localizedHref } from "@/features/i18n/localized-path";
+import type { Locale } from "@/features/i18n/locale";
+import type { LandingCopy } from "./landing-copy";
+
+interface Props {
+  copy: LandingCopy;
+  locale: Locale;
+}
+
+const { copy, locale } = Astro.props;
+const { menu } = copy;
+---
+
+<a
+  href='#contenido'
+  class='btn fixed top-4 left-4 z-60 -translate-y-24 rounded-full bg-foreground px-4 py-2 text-primary-foreground no-underline transition-transform focus-visible:translate-y-0'
+>
+  {menu.skip}
+</a>
+
+<header class='pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-5'>
+  <div
+    class='nav-pill pointer-events-auto relative flex w-max max-w-full items-center gap-5 rounded-full border border-white/25 bg-black/85 p-2 pl-6 text-white shadow-lg backdrop-blur-xl'
+  >
+    <a href='#top' class='flex shrink-0 items-center' aria-label='Stefano Lunardi'>
+      <img
+        src='https://static.wixstatic.com/media/600582_7b25241827f7487b9c5971d556a24036~mv2.png'
+        width='413'
+        height='222'
+        alt=''
+        class='h-7 w-auto object-contain'
+      />
+    </a>
+
+    <nav id='landing-anchor-nav' aria-label={menu.fullMenuAria} class='relative hidden lg:block'>
+      <span
+        aria-hidden='true'
+        class='nav-indicator absolute top-0 left-0 h-9 rounded-full bg-white/10'></span>
+      <ul class='relative flex items-center text-sm'>
+        {
+          menu.anchors.map((item) => (
+            <li>
+              <a
+                href={`#${item.id}`}
+                data-landing-anchor
+                class='flex h-9 items-center rounded-full px-3 text-white/75 no-underline transition-colors duration-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-current:bg-white/10 aria-current:text-white'
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class='flex items-center gap-2'>
+      <a
+        href='#modulo'
+        class='rounded-control inline-flex h-9 items-center justify-center rounded-full bg-white px-3 text-sm font-medium text-black no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4'
+      >
+        {menu.cta}
+      </a>
+      <button
+        type='button'
+        class='landing-menu-toggle relative inline-block size-9 rounded-full text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:hidden'
+        aria-expanded='false'
+        aria-controls='landing-menu'
+        aria-label={menu.openMenu}
+        data-open-label={menu.openMenu}
+        data-close-label={menu.closeMenu}
+      >
+        <span aria-hidden='true'></span>
+        <span aria-hidden='true'></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id='landing-menu'
+  class='landing-menu invisible fixed inset-0 z-40 bg-black/95 opacity-0 backdrop-blur-2xl transition-[opacity,visibility] duration-500 lg:hidden'
+  inert
+>
+  <div class='h-full overflow-y-auto overscroll-contain px-4 pt-24 pb-8 sm:px-8'>
+    <div class='mx-auto flex min-h-full w-full max-w-xl flex-col'>
+      <nav aria-label={menu.fullMenuAria}>
+        <ul class='grid grid-cols-1 border-t border-white/15'>
+          {
+            menu.anchors.map((item, i) => (
+              <li class='menu-item border-b border-white/15' style={`--i:${i}`}>
+                <a
+                  href={`#${item.id}`}
+                  data-landing-anchor
+                  class='group flex min-h-14 items-center justify-between gap-2 py-2 text-white no-underline transition-colors duration-500 hover:text-white/70'
+                >
+                  <span class='font-display text-2xl leading-tight'>{item.label}</span>
+                  <span class='font-mono text-xs text-white/70'>{String(i + 1).padStart(2, "0")}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class='menu-item mt-6' style={`--i:${menu.anchors.length}`}>
+        <a
+          href='#modulo'
+          class='group flex h-12 w-full items-center justify-between rounded-full bg-white pr-2 pl-5 text-sm font-medium text-black no-underline transition-transform duration-700 hover:scale-101'
+        >
+          <span>{menu.cta}</span>
+          <span class='grid size-8 place-items-center rounded-full bg-black text-white'>
+            <svg viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' class='size-4' aria-hidden='true'>
+              <path d='M3 8h10M9 4l4 4-4 4'></path>
+            </svg>
+          </span>
+        </a>
+      </div>
+      <div class='menu-item mt-auto pt-10' style={`--i:${menu.anchors.length + 1}`}>
+        <div class='flex flex-wrap items-center gap-4 border-t border-white/15 pt-5 text-xs text-white/85'>
+          <a href={localizedHref(locale, "/legal/privacy")} class='no-underline transition-colors hover:text-white'>
+            {copy.final.privacyLinkLabel}
+          </a>
+          <a href={`mailto:studio@stefanolunardi.com`} class='no-underline transition-colors hover:text-white'>
+            studio@stefanolunardi.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* No site header on this page: main's default top offset (which clears the
+     site's floating pill) would stack on top of the hero's own padding. */
+  :global(main) {
+    padding-top: 0;
+  }
+
+  .nav-pill {
+    transition:
+      background-color 500ms var(--ease-fluid, cubic-bezier(0.32, 0.72, 0, 1)),
+      box-shadow 500ms var(--ease-fluid, cubic-bezier(0.32, 0.72, 0, 1));
+  }
+
+  .nav-pill[data-scrolled] {
+    background-color: color-mix(in srgb, black 85%, transparent);
+    box-shadow:
+      0 12px 32px -14px rgb(0 0 0 / 0.35),
+      0 1px 0 rgb(255 255 255 / 0.05) inset;
+  }
+
+  .landing-menu-toggle span {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    width: 16px;
+    height: 1.5px;
+    margin-top: -0.75px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    transition: transform 700ms var(--ease-fluid, cubic-bezier(0.32, 0.72, 0, 1));
+  }
+
+  .landing-menu-toggle span:nth-child(1) {
+    transform: translateY(-3px);
+  }
+
+  .landing-menu-toggle span:nth-child(2) {
+    transform: translateY(3px);
+  }
+
+  .landing-menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(0) rotate(45deg);
+  }
+
+  .landing-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    transform: translateY(0) rotate(-45deg);
+  }
+
+  .landing-menu[data-open] {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .menu-item {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 600ms var(--ease-fluid, cubic-bezier(0.32, 0.72, 0, 1)),
+      transform 600ms var(--ease-fluid, cubic-bezier(0.32, 0.72, 0, 1));
+  }
+
+  .landing-menu[data-open] .menu-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(80ms + var(--i, 0) * 28ms);
+  }
+
+  .nav-indicator {
+    width: var(--w, 0);
+    translate: var(--x, 0) 0;
+    opacity: 0;
+    transition:
+      translate 450ms var(--ease-fluid, cubic-bezier(0.32, 0.72, 0, 1)),
+      width 450ms var(--ease-fluid, cubic-bezier(0.32, 0.72, 0, 1)),
+      opacity 400ms var(--ease-fluid, cubic-bezier(0.32, 0.72, 0, 1));
+  }
+
+  .nav-indicator[data-visible] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-item,
+    .nav-indicator,
+    .landing-menu-toggle span {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  :global(html.landing-menu-open) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  import { scrollToTarget } from "@/shared/smooth-scroll";
+
+  // Anchor smooth scroll + mobile overlay close (one delegated listener covers both).
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-landing-anchor]") : null;
+    if (!link) return;
+    const hash = new URL(link.href, window.location.href).hash;
+    if (!hash) return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    event.preventDefault();
+    scrollToTarget(target as HTMLElement);
+    if (document.querySelector<HTMLElement>("#landing-menu")?.hasAttribute("data-open")) {
+      setOpen(false);
+    }
+    history.replaceState(null, "", hash);
+  });
+
+  // Scrollspy: aria-current on the section's link + the moving pill indicator.
+  const nav = document.getElementById("landing-anchor-nav");
+  const indicator = nav?.querySelector<HTMLElement>(".nav-indicator");
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("header [data-landing-anchor]")].filter(
+    (l) => !l.closest("#landing-menu"),
+  );
+  const byHash = new Map(links.map((l) => [new URL(l.href, window.location.href).hash, l]));
+
+  const placeIndicator = (link: HTMLAnchorElement) => {
+    if (!indicator || !nav) return;
+    const navRect = nav.getBoundingClientRect();
+    const rect = link.getBoundingClientRect();
+    indicator.style.setProperty("--w", `${rect.width}px`);
+    indicator.style.setProperty("--x", `${rect.left - navRect.left}px`);
+    indicator.setAttribute("data-visible", "");
+  };
+
+  const hideIndicator = () => indicator?.removeAttribute("data-visible");
+
+  let currentHash: string | null = null;
+
+  const setCurrent = (hash: string | null) => {
+    currentHash = hash;
+    for (const [id, link] of byHash) {
+      if (id === hash) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    const active = hash ? byHash.get(hash) : null;
+    if (active) placeIndicator(active);
+    else hideIndicator();
+  };
+
+  const moveIndicator = () => {
+    const active = currentHash ? byHash.get(currentHash) : null;
+    if (active) placeIndicator(active);
+    else hideIndicator();
+  };
+
+  // The pill follows the hovered / focused tab, then returns to the section
+  // currently in view — the same behaviour as the site header's nav.
+  const list = nav?.querySelector("ul");
+  if (list) {
+    const hovered = (event: Event) =>
+      (event.target as Element | null)?.closest<HTMLAnchorElement>("[data-landing-anchor]") ?? null;
+
+    list.addEventListener("mouseover", (event) => {
+      const link = hovered(event);
+      if (link) placeIndicator(link);
+    });
+    list.addEventListener("mouseleave", moveIndicator);
+    list.addEventListener("focusin", (event) => {
+      const link = hovered(event);
+      if (link) placeIndicator(link);
+    });
+    list.addEventListener("focusout", () => {
+      requestAnimationFrame(() => {
+        if (!list.contains(document.activeElement)) moveIndicator();
+      });
+    });
+
+    new ResizeObserver(moveIndicator).observe(list);
+  }
+
+  const sections = [...byHash.keys()]
+    .map((hash) => document.querySelector<HTMLElement>(hash))
+    .filter((el): el is HTMLElement => Boolean(el));
+
+  if (sections.length && "IntersectionObserver" in window) {
+    const visible = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const hash = `#${entry.target.id}`;
+          if (entry.isIntersecting) visible.set(hash, entry.intersectionRatio);
+          else visible.delete(hash);
+        }
+        let best: string | null = null;
+        let bestRatio = 0;
+        for (const [hash, ratio] of visible) {
+          if (ratio > bestRatio) {
+            best = hash;
+            bestRatio = ratio;
+          }
+        }
+        setCurrent(best);
+      },
+      { rootMargin: "-20% 0px -45% 0px", threshold: [0, 0.05, 0.25, 0.5, 0.75, 1] },
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  // Pill shade after scroll.
+  const pill = document.querySelector<HTMLElement>(".nav-pill");
+  const onScroll = () => {
+    if (!pill) return;
+    const scrolled = window.scrollY > 24;
+    if (scrolled) pill.setAttribute("data-scrolled", "");
+    else pill.removeAttribute("data-scrolled");
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Mobile overlay (same contract as the site header's menu).
+  let toggle: HTMLButtonElement | null = document.querySelector(".landing-menu-toggle");
+  let menu: HTMLElement | null = document.getElementById("landing-menu");
+  let main: HTMLElement | null = null;
+  let footer: HTMLElement | null = null;
+
+  const setOpen = (open: boolean) => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? (toggle.dataset.closeLabel ?? "") : (toggle.dataset.openLabel ?? ""));
+    menu.toggleAttribute("data-open", open);
+    menu.inert = !open;
+    document.documentElement.classList.toggle("landing-menu-open", open);
+    main = main ?? document.getElementById("contenido");
+    footer = footer ?? document.querySelector("footer");
+    if (main) main.inert = open;
+    if (footer) footer.inert = open;
+    if (open) menu.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
+  };
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>

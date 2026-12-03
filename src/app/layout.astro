@@ -36,8 +36,13 @@ interface Props {
    * hosting their head tags are injected server-side from the dashboard's SEO
    * settings (Item SEO Tags), and emitting them here would duplicate every tag. */
   headFallback?: boolean;
+  /** Landing pages render their own floating menu (anchor links only) instead of
+   * the site header — pass false to skip it. The big footer is replaced by a
+   * minimal one with an invitation back to the full site. */
+  chrome?: boolean;
+  footerInvite?: { text: string; href: string; label: string };
 }
-const { title, description, headFallback = false } = Astro.props;
+const { title, description, headFallback = false, chrome = true, footerInvite } = Astro.props;
 const NEWSLETTER_FORM_ID = "99167414-c329-4e8f-8f02-db033652f376";
 const fontVariables = ["--font-inter", "--font-cormorant-garamond"] as const;
 
@@ -62,10 +67,17 @@ const labels = labelsResult;
 const navPrimary = toNavItems(primaryNavPaths, labels, locale);
 const navAll = toNavItems(allNavPaths, labels, locale);
 const label = (key: string, fallback: string) => labels[key] || fallback;
-const copyright = label(
+// The year is rendered inside a <span> the client script refreshes, so a cached
+// page still shows the current year (not the one it was rendered in).
+const copyrightTemplate = label(
   "copyright",
   "© {year} Stefano Lunardi — Fotografo di matrimoni | Fine Art | Fotoreporter",
-).replace("{year}", String(new Date().getFullYear()));
+);
+const yearToken = "{year}";
+const yearTokenIndex = copyrightTemplate.indexOf(yearToken);
+const copyrightBefore = yearTokenIndex === -1 ? copyrightTemplate : copyrightTemplate.slice(0, yearTokenIndex);
+const copyrightAfter = yearTokenIndex === -1 ? null : copyrightTemplate.slice(yearTokenIndex + yearToken.length);
+const currentYear = new Date().getFullYear();
 
 const forwardedUrl = Astro.request.headers.get("x-wix-forwarded-url");
 const publicUrl =
@@ -284,18 +296,21 @@ const structuredData = JSON.stringify({
     </script>
   </head>
   <body>
-    <SiteHeader
-      navPrimary={navPrimary}
-      navAll={navAll}
-      current={currentPath}
-      locale={locale}
-      labels={labels}
-      email={info.email}
-      phone={info.phone}
-    />
+    {chrome && (
+      <SiteHeader
+        navPrimary={navPrimary}
+        navAll={navAll}
+        current={currentPath}
+        locale={locale}
+        labels={labels}
+        email={info.email}
+        phone={info.phone}
+      />
+    )}
     <main id="contenido">
       <slot />
     </main>
+    {chrome ? (
     <footer class="border-t border-border px-6 pb-10 pt-16">
       <div class="mx-auto max-w-7xl">
         <section class="mx-auto max-w-xl border-b border-border pb-14 text-center">
@@ -360,7 +375,7 @@ const structuredData = JSON.stringify({
           </div>
         </div>
         <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>{copyright}</p>
+          <p>{copyrightBefore}{copyrightAfter !== null && <span data-current-year>{currentYear}</span>}{copyrightAfter}</p>
           <div class="flex items-center gap-4">
             <button type="button" data-consent-settings class="no-underline hover:text-accent">
               {label("cookiePreferences", "Preferenze cookie")}
@@ -370,10 +385,58 @@ const structuredData = JSON.stringify({
         </div>
       </div>
     </footer>
+    ) : (
+    <footer class="border-t border-border px-6 py-10">
+      <div class="mx-auto max-w-4xl">
+        {footerInvite && (
+          <div class="flex flex-col items-center justify-between gap-4 border-b border-border pb-8 text-center sm:flex-row sm:text-left">
+            <p class="font-display text-xl font-medium sm:text-2xl">{footerInvite.text}</p>
+            <a
+              href={footerInvite.href}
+              class="rounded-control inline-flex items-center gap-2 border border-foreground px-6 py-2.5 text-sm font-medium text-foreground no-underline transition-colors hover:bg-foreground hover:text-primary-foreground"
+            >
+              {footerInvite.label}
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="shrink-0"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          </div>
+        )}
+        <div class="flex flex-col items-center justify-between gap-3 pt-6 text-xs text-muted-foreground sm:flex-row">
+        <p>{copyrightBefore}{copyrightAfter !== null && <span data-current-year>{currentYear}</span>}{copyrightAfter}</p>
+        <div class="flex items-center gap-4">
+          <a href={localizedHref(locale, "/legal/privacy")} class="no-underline hover:text-accent">{label("privacy", "Privacy")}</a>
+          <a href={localizedHref(locale, "/impressum")} class="no-underline hover:text-accent">{label("legalNotice", "Avviso legale")}</a>
+          <button type="button" data-consent-settings class="no-underline hover:text-accent">
+            {label("cookiePreferences", "Preferenze cookie")}
+          </button>
+        </div>
+        </div>
+      </div>
+    </footer>
+    )}
     <ConsentBanner labels={labels} />
     <script>
       import { mountRipple } from "@/shared/ripple";
       import { mountSmoothScroll } from "@/shared/smooth-scroll";
+
+      // Keep the footer year current even when the page was rendered or cached in a previous year.
+      const currentYear = String(new Date().getFullYear());
+      document.querySelectorAll("[data-current-year]").forEach((node) => {
+        node.textContent = currentYear;
+      });
 
       const locales = ["it", "es", "en", "de"];
       const locale = document.documentElement.lang.split("-")[0] || "it";

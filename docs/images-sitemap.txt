@@ -353,3 +353,7 @@ src/assets/photos/18-eleganti.webp (AVIF q38) -> https://static.wixstatic.com/me
 public/favicon.ico (16x16 PNG entry) -> https://static.wixstatic.com/media/600582_29f4c660cf23466faf7aa18243106a14~mv2.png  # favicon 16x16
 public/favicon.ico (32x32 PNG entry) -> https://static.wixstatic.com/media/600582_afb9194190eb4a0d8ae4270bb4b1528a~mv2.png  # favicon 32x32
 # 600582_2ae8b80b... (16x16) and 600582_8da5d525... (32x32) simplified S: no longer referenced.
+
+# 2026-12-03 — landing hero depth map for <img-auto-parallax src-depth>
+# derived from the served hero AVIF (1800x1200, 3:2) with depth-anything @ 518, map-size full, 1-channel PNG (284130 B)
+landing hero depth map -> https://static.wixstatic.com/media/600582_4e2f9d8efc084ff1a06fc5b1305ac17c~mv2.png
