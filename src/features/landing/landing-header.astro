@@ -25,7 +25,7 @@ const { menu } = copy;
 
 <header class='pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-5'>
   <div
-    class='nav-pill pointer-events-auto relative flex w-max max-w-full items-center gap-5 rounded-full border border-white/25 bg-black/85 p-2 pl-6 text-white shadow-lg backdrop-blur-xl'
+    class='nav-pill pointer-events-auto relative flex w-max max-w-full items-center gap-5 rounded-full border border-white/15 p-2 pl-6 text-white shadow-lg backdrop-blur-xl'
   >
     <a href='#top' class='flex shrink-0 items-center' aria-label='Stefano Lunardi'>
       <img
@@ -83,7 +83,7 @@ const { menu } = copy;
 
 <div
   id='landing-menu'
-  class='landing-menu invisible fixed inset-0 z-40 bg-black/95 opacity-0 backdrop-blur-2xl transition-[opacity,visibility] duration-500 lg:hidden'
+  class='landing-menu invisible fixed inset-0 z-40 opacity-0 backdrop-blur-2xl transition-[opacity,visibility] duration-500 lg:hidden'
   inert
 >
   <div class='h-full overflow-y-auto overscroll-contain px-4 pt-24 pb-8 sm:px-8'>
@@ -141,16 +141,21 @@ const { menu } = copy;
   }
 
   .nav-pill {
+    background-color: color-mix(in srgb, var(--color-foreground) 78%, white);
     transition:
       background-color 500ms var(--ease-fluid, cubic-bezier(0.32, 0.72, 0, 1)),
       box-shadow 500ms var(--ease-fluid, cubic-bezier(0.32, 0.72, 0, 1));
   }
 
   .nav-pill[data-scrolled] {
-    background-color: color-mix(in srgb, black 85%, transparent);
+    background-color: color-mix(in srgb, var(--color-foreground) 86%, white);
     box-shadow:
-      0 12px 32px -14px rgb(0 0 0 / 0.35),
+      0 12px 32px -14px rgb(0 0 0 / 0.26),
       0 1px 0 rgb(255 255 255 / 0.05) inset;
+  }
+
+  .landing-menu {
+    background-color: color-mix(in srgb, var(--color-foreground) 90%, white);
   }
 
   .landing-menu-toggle span {
@@ -365,10 +370,16 @@ const { menu } = copy;
     document.documentElement.classList.toggle("landing-menu-open", open);
     main = main ?? document.getElementById("contenido");
     footer = footer ?? document.querySelector("footer");
-    if (main) main.inert = open;
+    main?.querySelectorAll<HTMLElement>(":scope > section").forEach((section) => {
+      section.inert = open;
+    });
     if (footer) footer.inert = open;
     if (open) menu.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
   };
+
+  toggle?.addEventListener("click", () =>
+    setOpen(toggle?.getAttribute("aria-expanded") !== "true"),
+  );
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
