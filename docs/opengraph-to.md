@@ -126,6 +126,22 @@ tags already present on the page (`og:image:width`, `og:image:height`,
   `https://static.wixstatic.com/shapes/600582_b61128900f3b4f5da3e8d3fed66528e7.svg`,
   which the API sees as `favicon`.
 
+## Landing page SEO tags
+
+- `/landing-page` now has its own Wix dashboard Item SEO Tags
+  (`STATIC_PAGE:b24dc2d0-f24b-4d97-b733-550f7c321876_landing-page`), written
+  with `publish=true` on 2026-12-03.
+- Title: `Stefano Lunardi | Fotografo di Matrimoni in Italia`.
+- Description: `Il tuo matrimonio, raccontato con verità ed eleganza. Reportage
+  discreto in Italia e in Europa, con ritratti editoriali e album fine art.`
+- OG image: `https://static.wixstatic.com/media/600582_a41141296dad4861aadd4a3dd061fd43~mv2.jpg`
+  (1200x630 JPEG cropped from the landing hero; Wix serves the
+  `v1/fill/w_1200,h_630,al_c/` transform). Alt:
+  `Fotografia di matrimonio all’aperto con gli sposi`.
+- Live head verified on `https://www.stefanolunardi.it/landing-page`: title,
+  description, `og:*`, `twitter:*`, canonical and the 1200x630 image URL are all
+  present, with `twitter:card=summary_large_image`.
+
 ## Wix-specific state and gotchas
 
 - Homepage SEO tags already live in the Wix dashboard. A previous dashboard
