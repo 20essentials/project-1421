@@ -359,7 +359,24 @@ try {
     color: var(--color-primary-foreground);
   }
 
+  /* Film grain on the dark surfaces: one tiny grayscale fractal tile,
+     repeated, soft-light blended at a whisper of opacity — texture you feel
+     more than see. Sits above the ink background but below the content, so
+     display type stays crisp. */
+  .lp-section--ink::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    mix-blend-mode: soft-light;
+    opacity: 0.18;
+  }
   .lp-inner {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 78rem;
     margin-inline: auto;
