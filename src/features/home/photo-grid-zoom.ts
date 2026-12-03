@@ -67,21 +67,72 @@ const rectOf = (el: Element): Rect => {
 const clipFor = (flipState: FlipState, tileImg: HTMLImageElement): string =>
   clipInsetFor(flipState.target, flipState.flip, rectOf(tileImg)) || NO_CLIP;
 
-/** Natural size of the tile's image, decoding it first so the lightbox never opens half-drawn. */
-async function naturalSize(img: HTMLImageElement): Promise<{ width: number; height: number }> {
+interface NaturalSize {
+  width: number;
+  height: number;
+}
+
+/** Decoded full-resolution frames, keyed by URL, shared by every lightbox on the page. */
+const preloaded = new Map<string, Promise<NaturalSize | null>>();
+
+/** The frame the lightbox shows for a tile: its declared full-res URL, else what it rendered. */
+function sourceOf(img: HTMLImageElement): string {
+  return img.dataset.fullSrc || img.currentSrc || img.src;
+}
+
+/** Resolves once `img` has loaded and decoded (or failed); never rejects. */
+function loaded(img: HTMLImageElement): Promise<void> {
+  if (img.complete) return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    const done = () => {
+      img.removeEventListener("load", done);
+      img.removeEventListener("error", done);
+      resolve();
+    };
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  });
+}
+
+async function decoded(img: HTMLImageElement): Promise<void> {
   if (img.decode) {
     try {
       await img.decode();
+      return;
     } catch {
-      // decode() rejects on some formats/race cases; the listener below still resolves.
+      // decode() rejects on some formats/race cases; the load listener below still resolves.
     }
   }
-  if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-    return { width: img.naturalWidth, height: img.naturalHeight };
-  }
-  await new Promise<void>((resolve) => {
-    img.addEventListener("load", () => resolve(), { once: true });
+  await loaded(img);
+}
+
+/**
+ * Loads and decodes `src` off-screen so a click can paint it without the overlay
+ * reusing the previously opened photo while the new one is still in flight.
+ */
+function preload(src: string): Promise<NaturalSize | null> {
+  if (!src) return Promise.resolve(null);
+  const cached = preloaded.get(src);
+  if (cached) return cached;
+  const promise = (async () => {
+    const loader = new Image();
+    loader.decoding = "async";
+    loader.src = src;
+    await decoded(loader);
+    return loader.naturalWidth > 0 && loader.naturalHeight > 0
+      ? { width: loader.naturalWidth, height: loader.naturalHeight }
+      : null;
+  })();
+  preloaded.set(src, promise);
+  void promise.then((size) => {
+    if (!size) preloaded.delete(src);
   });
+  return promise;
+}
+
+/** Natural size of the tile's image, waiting for it to load fully if necessary. */
+async function naturalSize(img: HTMLImageElement): Promise<NaturalSize> {
+  await decoded(img);
   return { width: img.naturalWidth, height: img.naturalHeight };
 }
 
@@ -130,8 +181,19 @@ export function mountPhotoZoom(targets: PhotoZoomTargets): void {
     state.trigger = trigger;
     setScrollLocked(true);
 
-    const natural = await naturalSize(tileImg);
+    const src = sourceOf(tileImg);
+    // El overlay reutiliza un solo <img>: si lo mostramos antes de que el nuevo
+    // src esté decodificado, el navegador pinta la foto anterior. Esperamos a
+    // tener lista la imagen completa mientras el overlay sigue oculto.
+    const [tileSize, fullSize] = await Promise.all([naturalSize(tileImg), preload(src)]);
     // El click pudo resolverse (o cancelarse) mientras esperábamos el decode.
+    if (state.phase !== "opening" || state.trigger !== trigger) return;
+
+    const natural = fullSize ?? (tileSize.width > 0 ? tileSize : { width: 1, height: 1 });
+    img.src = src || tileImg.currentSrc || tileImg.src;
+    img.alt = tileImg.alt;
+    root.setAttribute("aria-label", tileImg.alt);
+    await decoded(img);
     if (state.phase !== "opening" || state.trigger !== trigger) return;
 
     const flipState: FlipState = {
@@ -141,9 +203,6 @@ export function mountPhotoZoom(targets: PhotoZoomTargets): void {
     };
     flipState.flip = flipTransform(flipState.content, flipState.target);
 
-    img.src = tileImg.dataset.fullSrc || tileImg.currentSrc || tileImg.src;
-    img.alt = tileImg.alt;
-    root.setAttribute("aria-label", tileImg.alt);
     root.hidden = false;
     closeBtn.focus();
 
@@ -303,11 +362,59 @@ export function mountPhotoZoom(targets: PhotoZoomTargets): void {
     state.onResize = null;
   }
 
+  /**
+   * Warm every tile's full-resolution frame on idle after the page has loaded,
+   * so a click finds it already decoded and never waits (nor reuses the
+   * previously opened photo). Kept to a few concurrent requests so the idle
+   * prefetch never competes with the page's own images.
+   */
+  function warmFrames(): void {
+    const runIdle = (task: () => void) => {
+      const idleWindow = window as Window & {
+        requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      };
+      if (typeof idleWindow.requestIdleCallback === "function") {
+        idleWindow.requestIdleCallback(task, { timeout: 1500 });
+      } else {
+        window.setTimeout(task, 200);
+      }
+    };
+
+    const sources = [
+      ...new Set(
+        tiles
+          .map((tile) => {
+            const tileImg = tile.querySelector("img");
+            return tileImg ? sourceOf(tileImg) : "";
+          })
+          .filter(Boolean),
+      ),
+    ];
+
+    const CONCURRENCY = 3;
+    let next = 0;
+    const pump = () => {
+      const batch: Promise<unknown>[] = [];
+      while (next < sources.length && batch.length < CONCURRENCY) {
+        batch.push(preload(sources[next++]));
+      }
+      if (batch.length === 0) return;
+      void Promise.allSettled(batch).then(() => {
+        if (next < sources.length) runIdle(pump);
+      });
+    };
+
+    const start = () => runIdle(pump);
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+  }
+
   for (const tile of tiles) {
     tile.addEventListener("click", () => void open(tile));
   }
   root.addEventListener("click", close);
   closeBtn.addEventListener("click", close);
+  warmFrames();
 }
 
 /** Entrada que usa la homepage; las galerías llaman a `mountPhotoZoom` con sus selectores. */
