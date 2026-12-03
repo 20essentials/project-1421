@@ -87,6 +87,15 @@ Keep `oauth: false` and the `chrome-devtools` entry as in the example. The OAuth
 do not use it. OpenCode does not load `.env.local`, so the token and account ID belong in
 `opencode.json`; never commit or share the token. `chrome-devtools` needs no further configuration.
 
+### Desktop notifications
+
+`.opencode/plugins/notify.js` and `notify.ps1` are tracked project plugins. OpenCode discovers
+`.opencode/plugins/` automatically, so they need no entry in `opencode.json`. They notify on task
+completion, questions, permissions and session errors; the toast script is Windows-only
+(`powershell.exe`). A global `~/.config/opencode/plugins/notify.js` can stay installed for other
+projects: it registers no hooks when the project has its own `.opencode/plugins/notify.js`, so
+notifications are not duplicated in this repo. Restart OpenCode after adding or changing a plugin.
+
 **Never work from training data or memory about the Wix APIs.** Not a URL, a path, a header, a
 field name or a body. Every Wix call you write comes from the official Wix skills installed here,
 the code they deployed first, or, when they do not cover the call, from the official Wix
