@@ -1,0 +1,34 @@
+---
+import SiteLayout from "@/app/layout.astro";
+import DemoParallax from "@/features/parallax/demo-parallax.astro";
+import { currentLocale } from "@/features/i18n/current-locale";
+import { localizedHref } from "@/features/i18n/localized-path";
+import { DEMO_PARALLAX_COPY } from "@/features/parallax/demo-parallax-copy";
+
+const locale = currentLocale(Astro.url, Astro.request.headers);
+const copy = DEMO_PARALLAX_COPY[locale];
+---
+
+<SiteLayout title={copy.seoTitle} description={copy.seoDescription}>
+  <header class="dot-grid border-b border-border px-6 pb-10 text-center">
+    <p class="eyebrow">{copy.page.eyebrow}</p>
+    <h1 class="font-display mt-3 text-4xl font-medium sm:text-5xl">{copy.page.title}</h1>
+    <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+      {copy.page.intro}
+    </p>
+  </header>
+
+  <DemoParallax locale={locale} />
+
+  <section class="dot-grid border-t border-border px-6 py-24 text-center">
+    <p class="eyebrow">{copy.outro.eyebrow}</p>
+    <h2 class="font-display mt-3 text-3xl font-medium sm:text-4xl">{copy.outro.title}</h2>
+    <p class="mx-auto mt-4 max-w-xl leading-relaxed text-muted-foreground">
+      {copy.outro.text}
+    </p>
+    <a
+      href={localizedHref(locale, "/portfolio")}
+      class="rounded-control btn-ghost mt-8 inline-block no-underline">{copy.outro.cta}</a
+    >
+  </section>
+</SiteLayout>

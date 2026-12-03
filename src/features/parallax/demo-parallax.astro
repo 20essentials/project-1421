@@ -1,0 +1,289 @@
+---
+import { imgSrc, imgSrcSet } from "@/shared/media";
+import type { Locale } from "@/features/i18n/locale";
+import { DEMO_PARALLAX_COPY } from "./demo-parallax-copy";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = DEMO_PARALLAX_COPY[locale];
+
+const SCENES = [
+  { id: "primo-sguardo", fileId: "600582_83851daf808d4f31bb7fb735c0e25443~mv2.avif", align: "center" },
+  { id: "attimo-vero", fileId: "600582_578db1a03fef486f91558f2102acc611~mv2.avif", align: "left" },
+  { id: "dall-alto", fileId: "600582_87c35866418443189743f8a670fa583c~mv2.avif", align: "right" },
+  { id: "luce-tra-le-mani", fileId: "600582_7cd0e20dcaa14baea9b9ebf4e2e2d60f~mv2.avif", align: "left" },
+  { id: "composizione", fileId: "600582_f98bc5083de54f41a15a8602e9d25164~mv2.avif", align: "center" },
+  { id: "venezia-controluce", fileId: "600582_3ac0a79d5d9a4b42a160072f8177c811~mv2.avif", align: "right" },
+  { id: "cio-che-resta", fileId: "600582_4ac423c5fad34d2a819f78ac34dfc449~mv2.avif", align: "left" },
+] as const;
+
+const RATIO = 0.625;
+const WIDTHS = [640, 960, 1280, 1600, 2000, 2400];
+const number = (index: number) => String(index + 1).padStart(2, "0");
+---
+
+<nav class="demo-rail" aria-label={copy.railLabel}>
+  {
+    SCENES.map((scene, index) => (
+      <a href={`#${scene.id}`} aria-label={`${copy.sceneLabel} ${number(index)}: ${copy.scenes[index].title}`}>
+        {number(index)}
+      </a>
+    ))
+  }
+</nav>
+
+<div class="demo-parallax">
+  {
+    SCENES.map((scene, index) => (
+      <section
+        id={scene.id}
+        class="demo-scene"
+        data-align={scene.align}
+        aria-labelledby={`${scene.id}-title`}
+      >
+        <div class="demo-scene__media">
+          <img
+            class="demo-scene__img"
+            src={imgSrc(scene.fileId, 1280, Math.round(1280 * RATIO))}
+            srcset={imgSrcSet(scene.fileId, WIDTHS, RATIO)}
+            sizes="100vw"
+            width="1280"
+            height={Math.round(1280 * RATIO)}
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchpriority={index === 0 ? "high" : undefined}
+            decoding="async"
+            alt={copy.scenes[index].alt}
+          />
+        </div>
+        <div class="demo-scene__veil"></div>
+        <div class="demo-scene__body">
+          <p class="eyebrow demo-scene__eyebrow">
+            {number(index)} / {number(SCENES.length - 1)} · {copy.scenes[index].collection}
+          </p>
+          <h2 id={`${scene.id}-title`} class="font-display demo-scene__title">
+            {copy.scenes[index].title}
+          </h2>
+          <p class="demo-scene__text">{copy.scenes[index].text}</p>
+          {index === 0 && (
+            <a class="demo-scene__scroll" href={`#${SCENES[1].id}`}>
+              {copy.scroll}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </a>
+          )}
+        </div>
+        <span class="demo-scene__index" aria-hidden="true">{number(index)}</span>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .demo-rail {
+    position: fixed;
+    top: 50%;
+    right: 1.25rem;
+    z-index: 20;
+    display: none;
+    gap: 0.35rem;
+    transform: translateY(-50%);
+  }
+
+  .demo-rail a {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 1.75rem;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: 9999px;
+    background: rgb(10 11 14 / 0.42);
+    color: rgb(255 255 255 / 0.8);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    transition:
+      background-color 250ms var(--ease-fluid),
+      color 250ms var(--ease-fluid),
+      border-color 250ms var(--ease-fluid);
+  }
+
+  .demo-rail a:hover,
+  .demo-rail a:focus-visible {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.95);
+    color: #08090b;
+  }
+
+  @media (min-width: 768px) {
+    .demo-rail {
+      display: grid;
+    }
+  }
+
+  .demo-scene {
+    position: relative;
+    height: 100svh;
+    min-height: 34rem;
+    overflow: clip;
+    background: #08090b;
+    color: #fff;
+    view-timeline: --demo-scene;
+  }
+
+  .demo-scene__media {
+    position: absolute;
+    inset: -12% 0;
+  }
+
+  .demo-scene__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .demo-scene__veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgb(0 0 0 / 0.85) 0%,
+      rgb(0 0 0 / 0.55) 55%,
+      rgb(0 0 0 / 0.5) 100%
+    );
+  }
+
+  .demo-scene__body {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding: 6rem clamp(1.5rem, 7vw, 7rem) 5rem;
+    pointer-events: none;
+  }
+
+  .demo-scene[data-align="left"] .demo-scene__body {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .demo-scene[data-align="right"] .demo-scene__body {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .demo-scene[data-align="center"] .demo-scene__body {
+    align-items: center;
+    text-align: center;
+  }
+
+  .demo-scene__eyebrow {
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  .demo-scene__title {
+    margin: 0;
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    text-shadow: 0 2px 28px rgb(0 0 0 / 0.75);
+  }
+
+  .demo-scene__text {
+    max-width: 36rem;
+    font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
+    line-height: 1.7;
+    color: rgb(255 255 255 / 0.88);
+    text-shadow: 0 1px 14px rgb(0 0 0 / 0.7);
+  }
+
+  .demo-scene__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.55);
+    color: rgb(255 255 255 / 0.92);
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    pointer-events: auto;
+    transition: border-color 250ms var(--ease-fluid);
+  }
+
+  .demo-scene__scroll:hover,
+  .demo-scene__scroll:focus-visible {
+    border-color: #fff;
+  }
+
+  .demo-scene__index {
+    position: absolute;
+    right: clamp(1.5rem, 4vw, 4rem);
+    bottom: 1.25rem;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    line-height: 0.9;
+    color: rgb(255 255 255 / 0.22);
+    pointer-events: none;
+  }
+
+  @keyframes demo-media {
+    from {
+      transform: translateY(-7%) scale(1.06);
+    }
+    to {
+      transform: translateY(7%) scale(1.06);
+    }
+  }
+
+  @keyframes demo-copy {
+    from {
+      opacity: 0;
+      transform: translateY(2.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .demo-scene__img {
+      animation: demo-media linear both;
+      animation-timeline: --demo-scene;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .demo-scene__body {
+      animation: demo-copy linear both;
+      animation-timeline: --demo-scene;
+      animation-range: entry 12% exit 70%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-scene__img,
+    .demo-scene__body {
+      animation: none;
+    }
+
+    .demo-rail a,
+    .demo-scene__scroll {
+      transition: none;
+    }
+  }
+</style>
