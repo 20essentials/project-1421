@@ -10,6 +10,19 @@ node_modules/@wix/cli/agents/instructions.md
 
 Every Wix collection with the `SINGLE_ITEM` plugin — including `SiteChrome` — must keep its fields in the same order in which their content appears in the UI. Derive that order from the `.astro`/component source that renders the fields, never from TypeScript field lists or the CMS schema itself. When adding a new page, section or CMS field, reorder the corresponding collection immediately with the documented full-replace `UpdateDataCollection` call: GET the collection first, send every non-system field from the GET in the new order, preserve all field metadata and collection metadata, then verify values/metadata are unchanged and the new order matches the rendered page.
 
+## New components / sections / elements / pages — translation + single item collection are mandatory
+
+Whenever the user asks to add a new component, section, element or page (anything user-visible), the code change alone is NOT a finished task. In the SAME change, always also handle BOTH of these, even if the user only mentions the UI/code:
+
+1. **Single item collection (CMS).** Decide which case applies and do it:
+   - The addition is a new independently editable block that warrants its own collection → create/configure a new `SINGLE_ITEM` collection for it.
+   - It belongs inside an existing collection → add the new field(s) to that `SINGLE_ITEM` collection (e.g. `SiteChrome`).
+   - In either case, keep the fields in the exact top-to-bottom order in which their content renders in the `.astro`/component source, and apply the full-replace `UpdateDataCollection` flow described above (GET first, preserve all field/collection metadata, verify values and final order). A new field is not "just one more input": its position is part of the ordering rule.
+
+2. **Translation.** The site is authored per locale — `it` (default), `es`, `en`, `de` (see `src/features/i18n/locale.ts`). Every new text/label/field value must exist in ALL FOUR locales, not only the default. Add/update the corresponding Wix published-content translations for the secondary locales (`es`, `en`, `de`) — the layer consumed by `src/features/i18n/published-content.ts`. Get the exact write endpoint and body from the official Wix docs/skills (`wix-docs` / `wix-manage`); never guess the API from memory. Verify each secondary locale renders its own translated value rather than falling back to the default `it` text.
+
+Skipping either the collection field/order work or the translations is the exact mistake this rule exists to prevent. Do not report such a task as done until both are verified.
+
 ## Wix platform issues — read before debugging oddities
 
 `docs/wix-platform-issues.md` logs every Wix platform behavior that broke the
