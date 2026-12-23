@@ -2,9 +2,17 @@
 
 # Stefano Lunardi — Photographer
 
+[![Foto Preview](preview/project-1421.avif)](https://headless-qyoaxfiihlq-d960960gm-1409.wix-site-host.com/)
+
+<div align="center" style="display: flex; justify-content: center;">
+  <a  href="https://github.com/20essentials/project-1420" target="_blank">&#8592;</a>
+  &nbsp;&nbsp;
+  <a  href="https://github.com/20essentials/project-1422" target="_blank">&#8594;</a>
+</div>
+
 **A multilingual, editorial portfolio for a wedding and fine-art photographer — built with Astro on Wix Managed Headless.**
 
-[Live site](https://stefano-lunardi-stefanolunardi-0f0e.wix-site-host.com/) · [Wix dashboard](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876) · [Documentation](DOCUMENTATION/README.md) · [Design system](DESIGN.md) · [Contributing](CONTRIBUTING.md)
+[Live site](https://headless-qyoaxfiihlq-d960960gm-1409.wix-site-host.com/) · [Wix dashboard](https://manage.wix.com/dashboard/b24dc2d0-f24b-4d97-b733-550f7c321876) · [Documentation](DOCUMENTATION/README.md) · [Design system](DESIGN.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -24,7 +32,7 @@ The visual language is deliberately quiet: monochrome UI, generous spacing, edit
 
 |                             |                                                                                                  |
 | --------------------------- | ------------------------------------------------------------------------------------------------ |
-| **Live site**               | <https://stefano-lunardi-stefanolunardi-0f0e.wix-site-host.com/>                                       |
+| **Live site**               | <https://headless-qyoaxfiihlq-d960960gm-1409.wix-site-host.com/>                                       |
 | **Repository**              | <https://github.com/20essentials/project-1421> (`main`)                                          |
 | **Wix site ID**             | `b24dc2d0-f24b-4d97-b733-550f7c321876`                                                           |
 | **Stack**                   | Astro 7 (SSR) · React islands · Wix Managed Headless / `@wix/sdk` · Tailwind CSS v4 · TypeScript |
